@@ -2,10 +2,7 @@
 &GLOBAL
   PROJECT MnO2-hse
   PRINT_LEVEL LOW
-  RUN_TYPE ENERGY_FORCE
-  &FM
-    TYPE_OF_MATRIX_MULTIPLICATION SCALAPACK
-  &END FM
+  RUN_TYPE ENERGY
 &END GLOBAL
 
 &FORCE_EVAL
@@ -24,23 +21,23 @@
     &END COORD
     &KIND Mn
       ELEMENT Mn
-      BASIS_SET DZVP-MOLOPT-SR-GTH-q15
+      BASIS_SET TZVP-MOLOPT-PBE0-GTH-q15
       BASIS_SET AUX_FIT admm-dzp-q15
-      POTENTIAL GTH-PBE
+      POTENTIAL GTH-PBE0
       MAGNETIZATION 3.00
     &END KIND
     &KIND O
       ELEMENT O
-      BASIS_SET DZVP-MOLOPT-SR-GTH-q6
+      BASIS_SET TZVP-MOLOPT-PBE0-GTH-q6
       BASIS_SET AUX_FIT admm-dzp-q6
-      POTENTIAL GTH-PBE
+      POTENTIAL GTH-PBE0
     &END KIND
   &END SUBSYS
 
   &DFT
-    BASIS_SET_FILE_NAME  BASIS_MOLOPT
+    BASIS_SET_FILE_NAME  BASIS_MOLOPT_UZH
     BASIS_SET_FILE_NAME  BASIS_ADMM_UZH
-    POTENTIAL_FILE_NAME  POTENTIAL
+    POTENTIAL_FILE_NAME  POTENTIAL_UZH
     WFN_RESTART_FILE_NAME MnO2-pbe-RESTART.kp
     CHARGE    0 #Net charge
     MULTIPLICITY    4 #Spin multiplicity
@@ -50,7 +47,6 @@
     &END KPOINTS
     &QS
       EPS_DEFAULT 1.0E-11 #Set all EPS_xxx to values such that the energy will be correct up to this value
-      EPS_PGF_ORB 1E-7 #If warning "Kohn Sham matrix not 100% occupied" occurs and meantime calculation is obviously problematic, decrease it
     &END QS
     &POISSON
       PERIODIC XYZ #Direction(s) of PBC for calculating electrostatics
@@ -81,12 +77,9 @@
           OMEGA 0.11
         &END INTERACTION_POTENTIAL
         &RI_RS
-          EPS_FILTER 1.0E-8
           &AUTO_RI
-            RI_AO_RATIO 3
           &END AUTO_RI
           &GRID_OPTIMIZATION
-            RS_AO_RATIO 8
           &END GRID_OPTIMIZATION
         &END RI_RS
       &END HF
@@ -118,9 +111,4 @@
       &END PRINT
     &END SCF
   &END DFT
-  STRESS_TENSOR ANALYTICAL
-  &PRINT
-    &STRESS_TENSOR
-    &END STRESS_TENSOR
-  &END PRINT
 &END FORCE_EVAL

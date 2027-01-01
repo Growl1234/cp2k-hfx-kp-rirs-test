@@ -110,12 +110,9 @@
           OMEGA 0.11
         &END INTERACTION_POTENTIAL
         &RI_RS
-          EPS_FILTER 1.0E-8
           &AUTO_RI
-            RI_AO_RATIO 3
           &END AUTO_RI
           &GRID_OPTIMIZATION
-            RS_AO_RATIO 8
           &END GRID_OPTIMIZATION
         &END RI_RS
       &END HF
