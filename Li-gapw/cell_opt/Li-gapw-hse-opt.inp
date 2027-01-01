@@ -24,7 +24,6 @@
     &KIND Li
       ELEMENT Li
       BASIS_SET pob-DZVP-rev2
-      BASIS_SET AUX_FIT pob-DZVP-rev2
       POTENTIAL ALL
     &END KIND
   &END SUBSYS
@@ -39,7 +38,6 @@
     &END KPOINTS
     &QS
       EPS_DEFAULT 1.0E-12 #Set all EPS_xxx to values such that the energy will be correct up to this value
-      EPS_PGF_ORB 1E-7 #If warning "Kohn Sham matrix not 100% occupied" occurs and meantime calculation is obviously problematic, decrease it
       EXTRAPOLATION GEXT_PROJ #Extrapolation method of wavefunction during geometry change. ASPC is default, GEXT_PROJ, PS, etc. can also be used
       METHOD GAPW
     &END QS
@@ -47,10 +45,6 @@
       PERIODIC XYZ #Direction(s) of PBC for calculating electrostatics
       PSOLVER PERIODIC #The way to solve Poisson equation
     &END POISSON
-    &AUXILIARY_DENSITY_MATRIX_METHOD
-      METHOD BASIS_PROJECTION #Method used for wavefunction fitting
-      ADMM_PURIFICATION_METHOD NONE
-    &END AUXILIARY_DENSITY_MATRIX_METHOD
     &XC
       &XC_FUNCTIONAL
         &PBE
@@ -67,12 +61,9 @@
           OMEGA 0.11
         &END INTERACTION_POTENTIAL
         &RI_RS
-          EPS_FILTER 1.0E-8
           &AUTO_RI
-            RI_AO_RATIO 3
           &END AUTO_RI
           &GRID_OPTIMIZATION
-            RS_AO_RATIO 8
           &END GRID_OPTIMIZATION
         &END RI_RS
       &END HF

@@ -18,10 +18,10 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-24 04:21:16.130
+  **** **** ******  **  PROGRAM STARTED AT               2027-01-02 02:22:18.162
  ***** ** ***  *** **   PROGRAM STARTED ON                                 linux
  **    ****   ******    PROGRAM STARTED BY                                  root
- ***** **    ** ** **   PROGRAM PROCESS ID                                834398
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1255340
   **** **  *******  **  PROGRAM STARTED IN /root/CP2K/exp7/test-hfx-kp-rirs/Li-g
                                            apw/cell_opt
 
@@ -31,7 +31,7 @@
  CP2K|            08 cosma libxs libxsmm spglib mkl libdftd4 s_dftd3 mctc-lib tb
  CP2K|            blite libvori libbqb hdf5 trexio libwignernj
  CP2K| is freely available from                            https://www.cp2k.org/
- CP2K| Program compiled at                                   2026-12-24 04:17:49
+ CP2K| Program compiled at                                   2027-01-01 00:05:15
  CP2K| Program compiled on                                                 linux
  CP2K| Program compiled with      GCC version 14.4.1 20260724 (Red Hat 14.4.1-5)
  CP2K| Program compiled for                                               x86_64
@@ -70,12 +70,12 @@
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
  MEMORY| MemTotal             32303776      32303776      32303776      32303776
- MEMORY| MemFree              10095496      10095496      10095496      10095496
- MEMORY| Buffers                681164        681164        681164        681164
- MEMORY| Cached               11590440      11590440      11590440      11590440
- MEMORY| Slab                   955596        955596        955596        955596
- MEMORY| SReclaimable           635500        635500        635500        635500
- MEMORY| MemLikelyFree        24115652      24115652      24115652      24115652
+ MEMORY| MemFree              19022576      19022576      19022576      19022576
+ MEMORY| Buffers                871640        871640        871640        871640
+ MEMORY| Cached                7329752       7329752       7329752       7329752
+ MEMORY| Slab                   800160        800160        800160        800160
+ MEMORY| SReclaimable           490612        490612        490612        490612
+ MEMORY| MemLikelyFree        27154612      27154612      27154612      27154612
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   F
@@ -115,14 +115,6 @@
                              - Spherical basis functions:                     12
 
   Maximum angular momentum of the orbital basis functions:                     1
-
-  AUX_FIT ADMM-Basis: 
-  Total number of            - Shell sets:                                     8
-                             - Shells:                                         8
-                             - Primitive Cartesian functions:                 16
-                             - Cartesian basis functions:                     12
-                             - Spherical basis functions:                     12
-                               Maximum angular momentum                        1
 
 
  SCF PARAMETERS         Density guess:                                    ATOMIC
@@ -195,6 +187,14 @@
  AUTO_RI| Requested number of RI functions:                                   36
  AUTO_RI| Largest angular momentum of the reference RI pool of Li:             3
  AUTO_RI| Functions in the reference RI pool:                                 68
+
+ *** WARNING in hfx_ri_rs_kp.F:2365 :: RI-RS Hartree-Fock exchange: 2      ***
+ *** combinations of an atom pair and a cell of the Born-von Karman        ***
+ *** supercell have no image in the SCF neighbour list, so their density   ***
+ *** matrix and HFX matrix elements are left out of the HFX energy and the ***
+ *** Fock matrix. Increase DFT%XC%HF%INTERACTION_POTENTIAL%CUTOFF_RADIUS   ***
+ *** to include them.                                                      ***
+
  AUTO_RI| RI basis from the natural orbitals of the density matrix
  
  AUTO_RI| Number of automatic RI functions for χ, ε, W:                       42
@@ -203,176 +203,172 @@
      Kind  Elem     r_AO (Å)     r_RI (Å)
         1    Li        6.5563        4.6360
  
- RS_AO_RATIO of Li (pob-DZVP-rev2)                                           8.0
+ RS_AO_RATIO of Li (pob-DZVP-rev2)                                          16.0
  RI-RS grid: primitive cells in the supercell (translations)                   2
 
  Started RI-RS grid optimization
  Minimum number of atoms in cluster for grid optimization (Li):                9
  Maximum number of atoms in cluster for grid optimization (Li):                9
  RI-RS grid maximum evaluations (MAX_ITER):                                  200
- RI-RS grid initial normalized error                          2.154151316693E-05
+ RI-RS grid initial normalized error                          3.047776494441E-07
  
- RI-RS grid eval   1 / 200,   3C error: 2.2E-05          Execution time    0.0 s
- RI-RS grid eval   3 / 200,   3C error: 3.3E-06          Execution time    0.0 s
- RI-RS grid eval  10 / 200,   3C error: 6.0E-07          Execution time    0.0 s
- RI-RS grid eval  30 / 200,   3C error: 2.0E-07          Execution time    0.0 s
- RI-RS grid eval 100 / 200,   3C error: 1.2E-07          Execution time    0.0 s
- RI-RS grid eval 200 / 200,   3C error: 1.1E-07          Execution time    0.0 s
+ RI-RS grid eval   1 / 200,   3C error: 3.0E-07          Execution time    0.0 s
+ RI-RS grid eval   3 / 200,   3C error: 5.0E-08          Execution time    0.0 s
+ RI-RS grid eval  10 / 200,   3C error: 1.2E-08          Execution time    0.0 s
  
- Normalized 3C error:                                                    1.1E-07
- Maximum absolute 3C error:                                              1.9E-04
+ Normalized 3C error:                                                    4.4E-09
+ Maximum absolute 3C error:                                              3.4E-05
  
- Total grid points used for RI-RS:                                            96
+ Total grid points used for RI-RS:                                           192
  
- RI-RS grid optimization completed,                      Execution time    0.4 s
+ RI-RS grid optimization completed,                      Execution time    0.1 s
  
  RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
- RI-RS D_ll'^R cells R:                                                      553
- RI-RS D transpose-unique translations:                                      277
- D storage on rank 0 [MiB], explicit / folded:       9.72 /       4.87
- D_ll'^R Cell-image pairs          528 / 4095  12.9 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4095  50.8 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4095 / 4095 100.0 %      Total time:     0.0 s
- RI-RS D construction, Exec. time:                                        0.01 s
+ RI-RS D_ll'^R cells R:                                                      559
+ RI-RS D transpose-unique translations:                                      280
+ D storage on rank 0 [MiB], explicit / folded:      39.30 /      19.69
+ D_ll'^R Cell-image pairs          528 / 4186  12.6 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4186  49.7 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4186 / 4186 100.0 %      Total time:     0.0 s
+ RI-RS D construction, Exec. time:                                        0.02 s
  After distribution of D_ll'^R:
- Available memory per MPI process                                         6.0 GB
+ Available memory per MPI process                                         6.8 GB
  Used memory per MPI process                                              0.3 GB
- Used memory of the node per MPI process                                  2.2 GB
+ Used memory of the node per MPI process                                  1.4 GB
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS d_lP^R cells R:                                                       657
- RI-RS d_lP translations: 657 folded into 512 mesh blocks. Extra Gamma blocks: 0
- d_lP output storage on rank 0 [MiB], explicit / folded:       5.05 /       3.94
- d_lP memory budget per rank after reserve:                             5.041 GB
- d_lP estimated quadrature products                                      1.8E+14
- d_lP estimated time of the quadrature                                  5028.4 s
- d_lP estimated quadrature peak per rank:                               0.532 GB
- d_lP analytic grid rows times RI functions                              1.3E+09
- d_lP analytic AO products times rows times RI functions                 4.8E+10
- d_lP estimated time of the analytic integrals                             0.1 s
- d_lP estimated analytic peak per rank:                                 0.029 GB
+ RI-RS d_lP^R cells R:                                                       674
+ RI-RS d_lP translations: 674 folded into 512 mesh blocks. Extra Gamma blocks: 0
+ d_lP output storage on rank 0 [MiB], explicit / folded:      10.37 /       7.88
+ d_lP memory budget per rank after reserve:                             5.835 GB
+ d_lP estimated quadrature products                                      3.7E+14
+ d_lP estimated time of the quadrature                                 10071.3 s
+ d_lP estimated quadrature peak per rank:                               0.562 GB
+ d_lP analytic grid rows times RI functions                              2.8E+09
+ d_lP analytic AO products times rows times RI functions                 1.0E+11
+ d_lP estimated time of the analytic integrals                             0.2 s
+ d_lP estimated analytic peak per rank:                                 0.059 GB
  d_lP analytic space-group operations:                                        96
- d_lP analytic pairs (mu0 nuS'):                                             412
+ d_lP analytic pairs (mu0 nuS'):                                             414
  d_lP analytic pair data per rank [GB]:                                     0.00
  d_lP analytic ranks per group holding d_lP:                                   1
- d_lP analytic accumulator of rank 0 [GB]:                                  0.02
+ d_lP analytic accumulator of rank 0 [GB]:                                  0.03
  d_lP analytic integral buffers of the threads per rank [GB]:               0.00
- d_lP analytic symmetry-unique blocks of rank 0:                             154
+ d_lP analytic symmetry-unique blocks of rank 0:                             155
  d_lP analytic setup before the first block, time:                         0.1 s
- d_lP unique blocks done (rank 0)  13 / 154   8.4 %        Total time:     0.0 s
- d_lP unique blocks done (rank 0)  16 / 154  10.4 %        Total time:     0.0 s
- d_lP unique blocks done (rank 0)  57 / 154  37.0 %        Total time:     0.0 s
- d_lP unique blocks done (rank 0) 125 / 154  81.2 %        Total time:     0.0 s
- d_lP unique blocks done (rank 0) 142 / 154  92.2 %        Total time:     0.0 s
- d_lP unique blocks done (rank 0) 154 / 154 100.0 %        Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  23 / 155  14.8 %        Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  49 / 155  31.6 %        Total time:     0.0 s
+ d_lP unique blocks done (rank 0) 114 / 155  73.5 %        Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 140 / 155  90.3 %        Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 155 / 155 100.0 %        Total time:     0.1 s
  d_lP analytic unique-block integral evaluations (all ranks):            3.7E+02
  d_lP analytic integral blocks (a b S'|c T'):                            2.4E+04
  d_lP analytic integral blocks contracted:                               1.2E+04
- d_lP completed analytic integration, Exec. time:                          0.1 s
+ d_lP completed analytic integration, Exec. time:                          0.2 s
  RI-RS d_lP computation:                                                ANALYTIC
  After RI-RS d_lP computation
- Available memory per MPI process                                         6.0 GB
- Used memory per MPI process                                              0.4 GB
- Used memory of the node per MPI process                                  2.3 GB
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
- Completed computing Z_lP(q), Exec. time:                                  0.2 s
-     1 NoMix/Diag. 0.40E+00    1.0     2.64651793       -12.4376437894 -1.24E+01
-     2 Broy./Diag. 0.40E+00    0.2     0.28313184       -14.1084804314 -1.67E+00
-     3 Broy./Diag. 0.40E+00    0.2     0.10828539       -14.8049871696 -6.97E-01
-     4 Broy./Diag. 0.40E+00    0.2     0.02737525       -14.9266390088 -1.22E-01
-     5 Broy./Diag. 0.40E+00    0.2     0.00448090       -14.9192760276  7.36E-03
-     6 Broy./Diag. 0.40E+00    0.2     0.00085823       -14.9177924260  1.48E-03
-     7 Broy./Diag. 0.40E+00    0.2     0.00024556       -14.9178473616 -5.49E-05
-     8 Broy./Diag. 0.40E+00    0.2     0.00002726       -14.9179056682 -5.83E-05
-     9 Broy./Diag. 0.40E+00    0.2     0.00002935       -14.9179069221 -1.25E-06
-    10 Broy./Diag. 0.40E+00    0.2     0.00000406       -14.9178963707  1.06E-05
-    11 Broy./Diag. 0.40E+00    0.2     0.00000053       -14.9178967341 -3.63E-07
+ Available memory per MPI process                                         6.8 GB
+ Used memory per MPI process                                              0.3 GB
+ Used memory of the node per MPI process                                  1.5 GB
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
+ Completed computing Z_lP(q), Exec. time:                                  0.4 s
+     1 NoMix/Diag. 0.40E+00    0.8     1.44499299       -14.6896645104 -1.47E+01
+     2 Broy./Diag. 0.40E+00    0.1     0.87987586       -14.7947545351 -1.05E-01
+     3 Broy./Diag. 0.40E+00    0.1     0.01915874       -14.9206301909 -1.26E-01
+     4 Broy./Diag. 0.40E+00    0.1     0.00777943       -14.9208760356 -2.46E-04
+     5 Broy./Diag. 0.40E+00    0.1     0.00021487       -14.9180989863  2.78E-03
+     6 Broy./Diag. 0.40E+00    0.1     0.00007676       -14.9180686551  3.03E-05
+     7 Broy./Diag. 0.40E+00    0.1     0.00003878       -14.9179540170  1.15E-04
+     8 Broy./Diag. 0.40E+00    0.1     0.00000349       -14.9179037523  5.03E-05
+     9 Broy./Diag. 0.40E+00    0.1     0.00000195       -14.9179055376 -1.79E-06
+    10 Broy./Diag. 0.40E+00    0.1     0.00000058       -14.9179044911  1.05E-06
 
-  *** SCF run converged in    11 steps ***
+  *** SCF run converged in    10 steps ***
 
 
-  Electronic density on regular grids:         -4.8812461681        1.1187538319
+  Electronic density on regular grids:         -4.8812510479        1.1187489521
   Core density on regular grids:                6.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):           -5.4392251570       -4.3204705292
-  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000007959
-  Total charge density (r-space):              -0.0000007959
-  Total Rho_soft + Rho0_soft (g-space):        -0.0000008475
+  Hard and soft densities (Lebedev):           -5.4389826151       -4.3202335183
+  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000001447
+  Total charge density (r-space):              -0.0000001447
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000001962
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:                -12.69426562982452
-  Core Hamiltonian energy:                                      0.59538233573626
-  Hartree energy:                                               3.08731144556363
-  Exchange-correlation energy:                                 -1.66684322991102
-  Hartree-Fock Exchange energy:                                -0.80722337931132
+  Core Hamiltonian energy:                                      0.59537105461971
+  Hartree energy:                                               3.08732411219040
+  Exchange-correlation energy:                                 -1.66684490298419
+  Hartree-Fock Exchange energy:                                -0.80722910892481
 
-  GAPW| Exc from hard and soft atomic rho1:                    -1.16439794436182
-  GAPW| local Eh = 1 center integrals:                         -2.26786033199823
+  GAPW| Exc from hard and soft atomic rho1:                    -1.16439093367501
+  GAPW| local Eh = 1 center integrals:                         -2.26786908252522
 
-  Total energy:                                               -14.91789673410701
- RI-RS D_ll'^R cells R:                                                      553
- RI-RS D transpose-unique translations:                                      277
- D storage on rank 0 [MiB], explicit / folded:       9.72 /       4.87
- D_ll'^R Cell-image pairs          528 / 4095  12.9 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4095  50.8 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4095 / 4095 100.0 %      Total time:     0.0 s
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
+  Total energy:                                               -14.91790449112364
+ RI-RS D_ll'^R cells R:                                                      559
+ RI-RS D transpose-unique translations:                                      280
+ D storage on rank 0 [MiB], explicit / folded:      39.30 /      19.69
+ D_ll'^R Cell-image pairs          528 / 4186  12.6 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4186  49.7 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4186 / 4186 100.0 %      Total time:     0.0 s
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
  RI-RS forces: ranks per rank group holding B(q) of all q:                     1
- d_lP derivative B(T) of rank 0 [GB]:                                       0.02
+ d_lP derivative B(T) of rank 0 [GB]:                                       0.03
  d_lP derivative integral buffers of the threads of rank 0 [GB]:            0.00
  d_lP derivative space-group operations:                                      96
- d_lP derivative symmetry-unique blocks of rank 0:                           196
- d_lP derivative orbits (rank 0)   53 / 196  27.0 %        Total time:     0.0 s
- d_lP derivative orbits (rank 0)   73 / 196  37.2 %        Total time:     0.0 s
- d_lP derivative orbits (rank 0)  168 / 196  85.7 %        Total time:     0.1 s
- d_lP derivative orbits (rank 0)  196 / 196 100.0 %        Total time:     0.1 s
+ d_lP derivative symmetry-unique blocks of rank 0:                           199
+ d_lP derivative orbits (rank 0)   18 / 199   9.0 %        Total time:     0.0 s
+ d_lP derivative orbits (rank 0)   21 / 199  10.6 %        Total time:     0.0 s
+ d_lP derivative orbits (rank 0)   62 / 199  31.2 %        Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  190 / 199  95.5 %        Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  199 / 199 100.0 %        Total time:     0.1 s
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.917897149526359
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.917904234617868
 
  STRESS| Analytical stress tensor [bar]
  STRESS|                        x                   y                   z
- STRESS|      x       -8.65108839820E+04  -1.77593147837E+02   6.53536786776E+01
- STRESS|      y       -1.77593147837E+02  -8.64699460817E+04   5.58933211630E+01
- STRESS|      z        6.53536786776E+01   5.58933211630E+01  -8.61679603784E+04
- STRESS| 1/3 Trace                                            -8.63829301474E+04
- STRESS| Determinant                                          -6.44583953718E+14
+ STRESS|      x       -8.68940802570E+04  -7.81890062729E+00  -1.04602384766E+01
+ STRESS|      y       -7.81890062729E+00  -8.68893897681E+04  -6.02460983189E+00
+ STRESS|      z       -1.04602384766E+01  -6.02460983189E+00  -8.68595936801E+04
+ STRESS| 1/3 Trace                                            -8.68810212351E+04
+ STRESS| Determinant                                          -6.55804993835E+14
 
  STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
  STRESS|                        1                   2                   3
- STRESS| Eigenvalues  -8.66835220025E+04  -8.63116650644E+04  -8.61536033753E+04
- STRESS|      x           0.736841286915     -0.663430104481      0.130097710839
- STRESS|      y           0.655748689553      0.748161479819      0.101232683777
- STRESS|      z          -0.164494905838      0.010718982404      0.986319689233
+ STRESS| Eigenvalues  -8.69032015280E+04  -8.68836325094E+04  -8.68562296679E+04
+ STRESS|      x           0.784705705107     -0.570763608228     -0.241797146169
+ STRESS|      y           0.560081017022      0.819995364417     -0.117969727923
+ STRESS|      z           0.265605366559     -0.042854473008      0.963128902795
 
  OPT| **************************************************************************
  OPT| Step number                                                              0
  OPT| Optimization method                                                   BFGS
- OPT| Total energy [hartree]                                      -14.9178971495
- OPT| Internal pressure [bar]                                  -86382.9301473993
- OPT| Used time [s]                                                        3.958
+ OPT| Total energy [hartree]                                      -14.9179042346
+ OPT| Internal pressure [bar]                                  -86881.0212351056
+ OPT| Used time [s]                                                        2.925
  OPT| **************************************************************************
- OPT| Estimated peak process memory [MiB]                                    460
+ OPT| Estimated peak process memory [MiB]                                    530
 
  --------------------------
  OPTIMIZATION STEP:      1
  --------------------------
 
- CELL| Volume [angstrom^3]:                                            42.298352
- CELL| Vector a [angstrom]:       3.484     0.000     0.000   |a| =     3.484228
- CELL| Vector b [angstrom]:      -0.000     3.484     0.000   |b| =     3.484231
- CELL| Vector c [angstrom]:       0.000     0.000     3.484   |c| =     3.484255
- CELL| Angle (b,c), alpha [degree]:                                    89.999928
- CELL| Angle (a,c), beta  [degree]:                                    89.999916
- CELL| Angle (a,b), gamma [degree]:                                    90.000229
+ CELL| Volume [angstrom^3]:                                            42.296932
+ CELL| Vector a [angstrom]:       3.484     0.000     0.000   |a| =     3.484198
+ CELL| Vector b [angstrom]:      -0.000     3.484     0.000   |b| =     3.484198
+ CELL| Vector c [angstrom]:      -0.000    -0.000     3.484   |c| =     3.484201
+ CELL| Angle (b,c), alpha [degree]:                                    90.000008
+ CELL| Angle (a,c), beta  [degree]:                                    90.000013
+ CELL| Angle (a,b), gamma [degree]:                                    90.000010
  CELL| Numerically orthorhombic:                                              NO
  CELL| Periodicity                                                           XYZ
 
@@ -392,6 +388,14 @@
   ------------------------------------------------------------------------------
  AUTO_RI| Requested number of RI functions:                                   36
  AUTO_RI| Functions in the reference RI pool:                                 68
+
+ *** WARNING in hfx_ri_rs_kp.F:2365 :: RI-RS Hartree-Fock exchange: 2      ***
+ *** combinations of an atom pair and a cell of the Born-von Karman        ***
+ *** supercell have no image in the SCF neighbour list, so their density   ***
+ *** matrix and HFX matrix elements are left out of the HFX energy and the ***
+ *** Fock matrix. Increase DFT%XC%HF%INTERACTION_POTENTIAL%CUTOFF_RADIUS   ***
+ *** to include them.                                                      ***
+
  AUTO_RI| Contraction of the RI basis of the first geometry
  
  AUTO_RI| Number of automatic RI functions for χ, ε, W:                       42
@@ -402,177 +406,177 @@
  
  RI-RS grid: grid of the first geometry, fixed relative to the atoms
  RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
- RI-RS D_ll'^R cells R:                                                      553
- RI-RS D transpose-unique translations:                                      277
- D storage on rank 0 [MiB], explicit / folded:       9.72 /       4.87
- D_ll'^R Cell-image pairs          528 / 4095  12.9 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4095  50.8 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4095 / 4095 100.0 %      Total time:     0.0 s
+ RI-RS D_ll'^R cells R:                                                      559
+ RI-RS D transpose-unique translations:                                      280
+ D storage on rank 0 [MiB], explicit / folded:      39.30 /      19.69
+ D_ll'^R Cell-image pairs          528 / 4186  12.6 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4186  49.7 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4186 / 4186 100.0 %      Total time:     0.0 s
  RI-RS D construction, Exec. time:                                        0.01 s
  After distribution of D_ll'^R:
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
+ Available memory per MPI process                                         6.5 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS d_lP^R cells R:                                                       663
- RI-RS d_lP translations: 663 folded into 512 mesh blocks. Extra Gamma blocks: 0
- d_lP output storage on rank 0 [MiB], explicit / folded:       5.10 /       3.94
- d_lP memory budget per rank after reserve:                             4.890 GB
- d_lP analytic grid rows times RI functions                              1.4E+09
- d_lP analytic AO products times rows times RI functions                 4.9E+10
- d_lP estimated time of the analytic integrals                             0.1 s
- d_lP estimated analytic peak per rank:                                 0.029 GB
- d_lP analytic space-group operations:                                         4
- d_lP analytic pairs (mu0 nuS'):                                             414
+ RI-RS d_lP^R cells R:                                                       683
+ RI-RS d_lP translations: 683 folded into 512 mesh blocks. Extra Gamma blocks: 0
+ d_lP output storage on rank 0 [MiB], explicit / folded:      10.51 /       7.88
+ d_lP memory budget per rank after reserve:                             5.462 GB
+ d_lP analytic grid rows times RI functions                              2.9E+09
+ d_lP analytic AO products times rows times RI functions                 1.0E+11
+ d_lP estimated time of the analytic integrals                             0.2 s
+ d_lP estimated analytic peak per rank:                                 0.059 GB
+ d_lP analytic space-group operations:                                         8
+ d_lP analytic pairs (mu0 nuS'):                                             418
  d_lP analytic pair data per rank [GB]:                                     0.00
  d_lP analytic ranks per group holding d_lP:                                   1
- d_lP analytic accumulator of rank 0 [GB]:                                  0.02
+ d_lP analytic accumulator of rank 0 [GB]:                                  0.03
  d_lP analytic integral buffers of the threads per rank [GB]:               0.00
- d_lP analytic symmetry-unique blocks of rank 0:                            2546
- d_lP analytic setup before the first block, time:                         0.2 s
- d_lP unique blocks done (rank 0)    6 / 2546   0.2 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   11 / 2546   0.4 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   35 / 2546   1.4 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   86 / 2546   3.4 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  257 / 2546  10.1 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  776 / 2546  30.5 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 1533 / 2546  60.2 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2296 / 2546  90.2 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2546 / 2546 100.0 %      Total time:     0.1 s
- d_lP analytic unique-block integral evaluations (all ranks):            6.2E+03
+ d_lP analytic symmetry-unique blocks of rank 0:                            1407
+ d_lP analytic setup before the first block, time:                         0.1 s
+ d_lP unique blocks done (rank 0)    4 / 1407   0.3 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)    7 / 1407   0.5 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   16 / 1407   1.1 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   47 / 1407   3.3 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  143 / 1407  10.2 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  424 / 1407  30.1 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0)  846 / 1407  60.1 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 1270 / 1407  90.3 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 1407 / 1407 100.0 %      Total time:     0.1 s
+ d_lP analytic unique-block integral evaluations (all ranks):            3.3E+03
  d_lP analytic integral blocks (a b S'|c T'):                            2.5E+04
  d_lP analytic integral blocks contracted:                               1.2E+04
  d_lP completed analytic integration, Exec. time:                          0.3 s
  RI-RS d_lP computation:                                                ANALYTIC
  After RI-RS d_lP computation
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
+ Available memory per MPI process                                         6.5 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
  Completed computing Z_lP(q), Exec. time:                                  0.4 s
-     1 Broy./Diag. 0.40E+00    0.8     0.00120379       -14.9183796091 -1.49E+01
-     2 Broy./Diag. 0.40E+00    0.2     0.00001755       -14.9183524453  2.72E-05
-     3 Broy./Diag. 0.40E+00    0.2     0.00000205       -14.9183735838 -2.11E-05
-     4 Broy./Diag. 0.40E+00    0.2     0.00000008       -14.9183760491 -2.47E-06
+     1 NoMix/Diag. 0.40E+00    0.7     0.00119946       -14.9183923102 -1.49E+01
+     2 Broy./Diag. 0.40E+00    0.1     0.00072597       -14.9184358626 -4.36E-05
+     3 Broy./Diag. 0.40E+00    0.1     0.00001219       -14.9183844859  5.14E-05
+     4 Broy./Diag. 0.40E+00    0.1     0.00000275       -14.9183881054 -3.62E-06
+     5 Broy./Diag. 0.40E+00    0.1     0.00000089       -14.9183909620 -2.86E-06
 
-  *** SCF run converged in     4 steps ***
+  *** SCF run converged in     5 steps ***
 
 
-  Electronic density on regular grids:         -4.8811855993        1.1188144007
+  Electronic density on regular grids:         -4.8811922086        1.1188077914
   Core density on regular grids:                6.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):           -5.4401398357       -4.3213267537
-  Total Rho_soft + Rho1_hard - Rho1_soft       -5.9999986812
-  Total charge density (r-space):               0.0000013188
-  Total Rho_soft + Rho0_soft (g-space):         0.0000012645
+  Hard and soft densities (Lebedev):           -5.4394825411       -4.3206746967
+  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000000530
+  Total charge density (r-space):              -0.0000000530
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000001073
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:                -12.69426562982452
-  Core Hamiltonian energy:                                      0.59597500275640
-  Hartree energy:                                               3.08685862965718
-  Exchange-correlation energy:                                 -1.66734358255896
-  Hartree-Fock Exchange energy:                                -0.80737515119087
+  Core Hamiltonian energy:                                      0.59596689146562
+  Hartree energy:                                               3.08686877697839
+  Exchange-correlation energy:                                 -1.66734951010312
+  Hartree-Fock Exchange energy:                                -0.80738475083959
 
-  GAPW| Exc from hard and soft atomic rho1:                    -1.16447288236124
-  GAPW| local Eh = 1 center integrals:                         -2.26775243561222
+  GAPW| Exc from hard and soft atomic rho1:                    -1.16446624933392
+  GAPW| local Eh = 1 center integrals:                         -2.26776049032192
 
-  Total energy:                                               -14.91837604913425
- RI-RS D_ll'^R cells R:                                                      553
- RI-RS D transpose-unique translations:                                      277
- D storage on rank 0 [MiB], explicit / folded:       9.72 /       4.87
- D_ll'^R Cell-image pairs          528 / 4095  12.9 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4095  50.8 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4095 / 4095 100.0 %      Total time:     0.0 s
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
+  Total energy:                                               -14.91839096197906
+ RI-RS D_ll'^R cells R:                                                      559
+ RI-RS D transpose-unique translations:                                      280
+ D storage on rank 0 [MiB], explicit / folded:      39.30 /      19.69
+ D_ll'^R Cell-image pairs          528 / 4186  12.6 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4186  49.7 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4186 / 4186 100.0 %      Total time:     0.0 s
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
  RI-RS forces: ranks per rank group holding B(q) of all q:                     1
- d_lP derivative B(T) of rank 0 [GB]:                                       0.02
+ d_lP derivative B(T) of rank 0 [GB]:                                       0.03
  d_lP derivative integral buffers of the threads of rank 0 [GB]:            0.00
- d_lP derivative space-group operations:                                       4
- d_lP derivative symmetry-unique blocks of rank 0:                          3383
- d_lP derivative orbits (rank 0)     5 / 3383   0.1 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    14 / 3383   0.4 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    35 / 3383   1.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   103 / 3383   3.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   340 / 3383  10.1 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  1019 / 3383  30.1 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  2031 / 3383  60.0 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  3045 / 3383  90.0 %      Total time:     0.2 s
- d_lP derivative orbits (rank 0)  3383 / 3383 100.0 %      Total time:     0.2 s
+ d_lP derivative space-group operations:                                       8
+ d_lP derivative symmetry-unique blocks of rank 0:                          1847
+ d_lP derivative orbits (rank 0)     8 / 1847   0.4 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    24 / 1847   1.3 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    57 / 1847   3.1 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)   188 / 1847  10.2 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)   569 / 1847  30.8 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  1116 / 1847  60.4 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  1670 / 1847  90.4 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  1847 / 1847 100.0 %      Total time:     0.1 s
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.918380056173676
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.918392754889769
 
  STRESS| Analytical stress tensor [bar]
  STRESS|                        x                   y                   z
- STRESS|      x       -8.43931525504E+04  -1.81006900962E+02   6.01793902914E+01
- STRESS|      y       -1.81006900962E+02  -8.43551481685E+04   4.43521010839E+01
- STRESS|      z        6.01793902914E+01   4.43521010839E+01  -8.40302527761E+04
- STRESS| 1/3 Trace                                            -8.42595178317E+04
- STRESS| Determinant                                          -5.98207884327E+14
+ STRESS|      x       -8.47602508358E+04  -8.06921910322E+00  -9.97299140989E+00
+ STRESS|      y       -8.06921910322E+00  -8.47555656935E+04  -5.70004155554E+00
+ STRESS|      z       -9.97299140989E+00  -5.70004155554E+00  -8.47274035728E+04
+ STRESS| 1/3 Trace                                            -8.47477400340E+04
+ STRESS| Determinant                                          -6.08673432680E+14
 
  STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
  STRESS|                        1                   2                   3
- STRESS| Eigenvalues  -8.45664772442E+04  -8.41924501494E+04  -8.40196261014E+04
- STRESS|      x           0.737843585450     -0.662325024442      0.130047704359
- STRESS|      y           0.660825453347      0.748084090601      0.060662291398
- STRESS|      z          -0.137464772283      0.041179550603      0.989650282167
+ STRESS| Eigenvalues  -8.47694106535E+04  -8.47495742902E+04  -8.47242351585E+04
+ STRESS|      x           0.782783399495     -0.573510398597     -0.241528408633
+ STRESS|      y           0.564262332887      0.817806957297     -0.113136202344
+ STRESS|      z           0.262408401467     -0.047724242237      0.963776025611
 
  OPT| **************************************************************************
  OPT| Step number                                                              1
  OPT| Optimization method                                                   BFGS
- OPT| Total energy [hartree]                                      -14.9183800562
- OPT| Internal pressure [bar]                                  -84259.5178316507
- OPT| Effective energy change [hartree]                            -0.0004829066
- OPT| Predicted energy change [hartree]                            -0.0002449284
+ OPT| Total energy [hartree]                                      -14.9183927549
+ OPT| Internal pressure [bar]                                  -84747.7400340345
+ OPT| Effective energy change [hartree]                            -0.0004885203
+ OPT| Predicted energy change [hartree]                            -0.0002477599
  OPT| Scaling factor                                                1.0000000000
- OPT| Step size                                                     0.0127972214
+ OPT| Step size                                                     0.0128539054
  OPT| Trust radius                                                  0.3779452266
  OPT| Decrease in energy                                                     YES
- OPT| Used time [s]                                                        2.455
+ OPT| Used time [s]                                                        2.232
  OPT|
- OPT| Maximum step size                                             0.0127972214
+ OPT| Maximum step size                                             0.0128539054
  OPT| Convergence limit for maximum step size                       0.0030000000
  OPT| Maximum step size is converged                                          NO
  OPT|
- OPT| RMS step size                                                 0.0063891625
+ OPT| RMS step size                                                 0.0064259870
  OPT| Convergence limit for RMS step size                           0.0015000000
  OPT| RMS step size is converged                                              NO
  OPT|
- OPT| Maximum gradient                                              0.0124356777
+ OPT| Maximum gradient                                              0.0124894586
  OPT| Convergence limit for maximum gradient                        0.0004500000
  OPT| Maximum gradient is converged                                           NO
  OPT|
- OPT| RMS gradient                                                  0.0062079925
+ OPT| RMS gradient                                                  0.0062438058
  OPT| Convergence limit for RMS gradient                            0.0003000000
  OPT| RMS gradient is converged                                               NO
  OPT|
- OPT| Pressure deviation [bar]                                 -84260.5310816507
+ OPT| Pressure deviation [bar]                                 -84748.7532840345
  OPT| Pressure tolerance [bar]                                    100.0000000000
  OPT| Pressure is converged                                                   NO
  OPT| **************************************************************************
- OPT| Estimated peak process memory after this step [MiB]                    470
+ OPT| Estimated peak process memory after this step [MiB]                    554
 
  --------------------------
  OPTIMIZATION STEP:      2
  --------------------------
  BFGS| Damped update, curvature ratio y.s/(s.B.s):     0.0284 (threshold 0.2)
 
- CELL| Volume [angstrom^3]:                                            41.113165
- CELL| Vector a [angstrom]:       3.451     0.000     0.000   |a| =     3.451325
- CELL| Vector b [angstrom]:      -0.000     3.451     0.000   |b| =     3.451343
- CELL| Vector c [angstrom]:       0.000     0.000     3.451   |c| =     3.451493
- CELL| Angle (b,c), alpha [degree]:                                    89.999640
- CELL| Angle (a,c), beta  [degree]:                                    89.999526
- CELL| Angle (a,b), gamma [degree]:                                    90.001402
+ CELL| Volume [angstrom^3]:                                            41.104996
+ CELL| Vector a [angstrom]:       3.451     0.000     0.000   |a| =     3.451152
+ CELL| Vector b [angstrom]:      -0.000     3.451     0.000   |b| =     3.451155
+ CELL| Vector c [angstrom]:      -0.000    -0.000     3.451   |c| =     3.451168
+ CELL| Angle (b,c), alpha [degree]:                                    90.000045
+ CELL| Angle (a,c), beta  [degree]:                                    90.000078
+ CELL| Angle (a,b), gamma [degree]:                                    90.000062
  CELL| Numerically orthorhombic:                                              NO
  CELL| Periodicity                                                           XYZ
 
@@ -592,6 +596,14 @@
   ------------------------------------------------------------------------------
  AUTO_RI| Requested number of RI functions:                                   36
  AUTO_RI| Functions in the reference RI pool:                                 68
+
+ *** WARNING in hfx_ri_rs_kp.F:2365 :: RI-RS Hartree-Fock exchange: 2      ***
+ *** combinations of an atom pair and a cell of the Born-von Karman        ***
+ *** supercell have no image in the SCF neighbour list, so their density   ***
+ *** matrix and HFX matrix elements are left out of the HFX energy and the ***
+ *** Fock matrix. Increase DFT%XC%HF%INTERACTION_POTENTIAL%CUTOFF_RADIUS   ***
+ *** to include them.                                                      ***
+
  AUTO_RI| Contraction of the RI basis of the first geometry
  
  AUTO_RI| Number of automatic RI functions for χ, ε, W:                       42
@@ -602,176 +614,179 @@
  
  RI-RS grid: grid of the first geometry, fixed relative to the atoms
  RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
- RI-RS D_ll'^R cells R:                                                      553
- RI-RS D transpose-unique translations:                                      277
- D storage on rank 0 [MiB], explicit / folded:       9.72 /       4.87
- D_ll'^R Cell-image pairs          528 / 4095  12.9 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4095  50.8 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4095 / 4095 100.0 %      Total time:     0.0 s
+ RI-RS D_ll'^R cells R:                                                      559
+ RI-RS D transpose-unique translations:                                      280
+ D storage on rank 0 [MiB], explicit / folded:      39.30 /      19.69
+ D_ll'^R Cell-image pairs          528 / 4186  12.6 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4186  49.7 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4186 / 4186 100.0 %      Total time:     0.0 s
  RI-RS D construction, Exec. time:                                        0.01 s
  After distribution of D_ll'^R:
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
+ Available memory per MPI process                                         6.5 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS d_lP^R cells R:                                                       687
- RI-RS d_lP translations: 687 folded into 512 mesh blocks. Extra Gamma blocks: 0
- d_lP output storage on rank 0 [MiB], explicit / folded:       5.28 /       3.94
- d_lP memory budget per rank after reserve:                             4.874 GB
- d_lP analytic grid rows times RI functions                              1.5E+09
- d_lP analytic AO products times rows times RI functions                 5.3E+10
- d_lP estimated time of the analytic integrals                             0.1 s
- d_lP estimated analytic peak per rank:                                 0.029 GB
+ RI-RS d_lP^R cells R:                                                       696
+ RI-RS d_lP translations: 696 folded into 512 mesh blocks. Extra Gamma blocks: 0
+ d_lP output storage on rank 0 [MiB], explicit / folded:      10.71 /       7.88
+ d_lP memory budget per rank after reserve:                             5.459 GB
+ d_lP analytic grid rows times RI functions                              3.1E+09
+ d_lP analytic AO products times rows times RI functions                 1.1E+11
+ d_lP estimated time of the analytic integrals                             0.3 s
+ d_lP estimated analytic peak per rank:                                 0.059 GB
  d_lP analytic space-group operations:                                         4
- d_lP analytic pairs (mu0 nuS'):                                             442
+ d_lP analytic pairs (mu0 nuS'):                                             438
  d_lP analytic pair data per rank [GB]:                                     0.00
  d_lP analytic ranks per group holding d_lP:                                   1
- d_lP analytic accumulator of rank 0 [GB]:                                  0.02
+ d_lP analytic accumulator of rank 0 [GB]:                                  0.03
  d_lP analytic integral buffers of the threads per rank [GB]:               0.00
- d_lP analytic symmetry-unique blocks of rank 0:                            2683
+ d_lP analytic symmetry-unique blocks of rank 0:                            2784
  d_lP analytic setup before the first block, time:                         0.2 s
- d_lP unique blocks done (rank 0)    5 / 2683   0.2 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   13 / 2683   0.5 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   27 / 2683   1.0 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   84 / 2683   3.1 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  269 / 2683  10.0 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  808 / 2683  30.1 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 1611 / 2683  60.0 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2416 / 2683  90.0 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2683 / 2683 100.0 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0)    5 / 2784   0.2 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)    9 / 2784   0.3 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   29 / 2784   1.0 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   88 / 2784   3.2 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  279 / 2784  10.0 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  841 / 2784  30.2 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 1672 / 2784  60.1 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 2514 / 2784  90.3 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 2784 / 2784 100.0 %      Total time:     0.2 s
  d_lP analytic unique-block integral evaluations (all ranks):            6.5E+03
  d_lP analytic integral blocks (a b S'|c T'):                            2.6E+04
  d_lP analytic integral blocks contracted:                               1.3E+04
- d_lP completed analytic integration, Exec. time:                          0.3 s
+ d_lP completed analytic integration, Exec. time:                          0.4 s
  RI-RS d_lP computation:                                                ANALYTIC
  After RI-RS d_lP computation
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
+ Available memory per MPI process                                         6.4 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
  Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
  Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
- Completed computing Z_lP(q), Exec. time:                                  0.4 s
-     1 Broy./Diag. 0.40E+00    0.8     0.00022127       -14.9205282016 -1.49E+01
-     2 Broy./Diag. 0.40E+00    0.2     0.00000590       -14.9205388832 -1.07E-05
-     3 Broy./Diag. 0.40E+00    0.2     0.00000063       -14.9205292425  9.64E-06
+ Completed computing Z_lP(q), Exec. time:                                  0.6 s
+     1 NoMix/Diag. 0.40E+00    0.9     0.00558215       -14.9205554953 -1.49E+01
+     2 Broy./Diag. 0.40E+00    0.1     0.00337665       -14.9207691319 -2.14E-04
+     3 Broy./Diag. 0.40E+00    0.1     0.00005569       -14.9205276660  2.41E-04
+     4 Broy./Diag. 0.40E+00    0.1     0.00001298       -14.9205446687 -1.70E-05
+     5 Broy./Diag. 0.40E+00    0.1     0.00000422       -14.9205574998 -1.28E-05
+     6 Broy./Diag. 0.40E+00    0.1     0.00000086       -14.9205644626 -6.96E-06
 
-  *** SCF run converged in     3 steps ***
+  *** SCF run converged in     6 steps ***
 
 
-  Electronic density on regular grids:         -4.8808910789        1.1191089211
+  Electronic density on regular grids:         -4.8808949852        1.1191050148
   Core density on regular grids:                6.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):           -5.4457457929       -4.3266368449
-  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000000269
-  Total charge density (r-space):              -0.0000000269
-  Total Rho_soft + Rho0_soft (g-space):        -0.0000000723
+  Hard and soft densities (Lebedev):           -5.4455932364       -4.3264883408
+  Total Rho_soft + Rho1_hard - Rho1_soft       -5.9999998808
+  Total charge density (r-space):               0.0000001192
+  Total Rho_soft + Rho0_soft (g-space):         0.0000000738
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:                -12.69426562982452
-  Core Hamiltonian energy:                                      0.59922104185394
-  Hartree energy:                                               3.08452018585729
-  Exchange-correlation energy:                                 -1.66982891787306
-  Hartree-Fock Exchange energy:                                -0.80812717403361
+  Core Hamiltonian energy:                                      0.59923033326961
+  Hartree energy:                                               3.08452259004094
+  Exchange-correlation energy:                                 -1.66984791078029
+  Hartree-Fock Exchange energy:                                -0.80815513628939
 
-  GAPW| Exc from hard and soft atomic rho1:                    -1.16485276872644
-  GAPW| local Eh = 1 center integrals:                         -2.26719597977450
+  GAPW| Exc from hard and soft atomic rho1:                    -1.16484766586990
+  GAPW| local Eh = 1 center integrals:                         -2.26720104315418
 
-  Total energy:                                               -14.92052924252089
- RI-RS D_ll'^R cells R:                                                      553
- RI-RS D transpose-unique translations:                                      277
- D storage on rank 0 [MiB], explicit / folded:       9.72 /       4.87
- D_ll'^R Cell-image pairs          528 / 4095  12.9 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4095  50.8 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4095 / 4095 100.0 %      Total time:     0.0 s
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
+  Total energy:                                               -14.92056446260773
+ RI-RS D_ll'^R cells R:                                                      559
+ RI-RS D transpose-unique translations:                                      280
+ D storage on rank 0 [MiB], explicit / folded:      39.30 /      19.69
+ D_ll'^R Cell-image pairs          528 / 4186  12.6 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4186  49.7 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4186 / 4186 100.0 %      Total time:     0.0 s
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
  RI-RS forces: ranks per rank group holding B(q) of all q:                     1
- d_lP derivative B(T) of rank 0 [GB]:                                       0.02
+ d_lP derivative B(T) of rank 0 [GB]:                                       0.03
  d_lP derivative integral buffers of the threads of rank 0 [GB]:            0.00
  d_lP derivative space-group operations:                                       4
- d_lP derivative symmetry-unique blocks of rank 0:                          3570
- d_lP derivative orbits (rank 0)     7 / 3570   0.2 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    14 / 3570   0.4 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    36 / 3570   1.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   111 / 3570   3.1 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   357 / 3570  10.0 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  1073 / 3570  30.1 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  2143 / 3570  60.0 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  3216 / 3570  90.1 %      Total time:     0.2 s
- d_lP derivative orbits (rank 0)  3570 / 3570 100.0 %      Total time:     0.2 s
+ d_lP derivative symmetry-unique blocks of rank 0:                          3714
+ d_lP derivative orbits (rank 0)     4 / 3714   0.1 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    12 / 3714   0.3 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    44 / 3714   1.2 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)   119 / 3714   3.2 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)   375 / 3714  10.1 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  1118 / 3714  30.1 %      Total time:     0.2 s
+ d_lP derivative orbits (rank 0)  2233 / 3714  60.1 %      Total time:     0.2 s
+ d_lP derivative orbits (rank 0)  3345 / 3714  90.1 %      Total time:     0.2 s
+ d_lP derivative orbits (rank 0)  3714 / 3714 100.0 %      Total time:     0.2 s
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.920528213103390
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.920565678046117
 
  STRESS| Analytical stress tensor [bar]
  STRESS|                        x                   y                   z
- STRESS|      x       -7.38642406876E+04  -2.19234475142E+02   3.64368593706E+01
- STRESS|      y       -2.19234475142E+02  -7.38258924516E+04  -2.70142915642E+01
- STRESS|      z        3.64368593706E+01  -2.70142915642E+01  -7.33293912954E+04
- STRESS| 1/3 Trace                                            -7.36731748115E+04
- STRESS| Determinant                                          -3.99868349391E+14
+ STRESS|      x       -7.41103883575E+04  -9.08826224243E+00  -8.03167974753E+00
+ STRESS|      y       -9.08826224243E+00  -7.41056390465E+04  -4.20211070886E+00
+ STRESS|      z       -8.03167974753E+00  -4.20211070886E+00  -7.40872656091E+04
+ STRESS| 1/3 Trace                                            -7.41010976710E+04
+ STRESS| Determinant                                          -4.06887079317E+14
 
  STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
  STRESS|                        1                   2                   3
- STRESS| Eigenvalues  -7.40652393570E+04  -7.36315549482E+04  -7.33227301294E+04
- STRESS|      x           0.738020668144     -0.666251826728      0.106929868483
- STRESS|      y           0.674675345178      0.731349788670     -0.099702884717
- STRESS|      z          -0.011775907645      0.145725735524      0.989254940855
+ STRESS| Eigenvalues  -7.41198598988E+04  -7.40987791113E+04  -7.40846540029E+04
+ STRESS|      x           0.775083639965     -0.569689545792     -0.273311493491
+ STRESS|      y           0.573628636838      0.815794391008     -0.073686488584
+ STRESS|      z           0.264944405600     -0.099666107656      0.959099123619
 
  OPT| **************************************************************************
  OPT| Step number                                                              2
  OPT| Optimization method                                                   BFGS
- OPT| Total energy [hartree]                                      -14.9205282131
- OPT| Internal pressure [bar]                                  -73673.1748115268
- OPT| Effective energy change [hartree]                            -0.0021481569
- OPT| Predicted energy change [hartree]                            -0.0011561753
+ OPT| Total energy [hartree]                                      -14.9205656780
+ OPT| Internal pressure [bar]                                  -74101.0976710140
+ OPT| Effective energy change [hartree]                            -0.0021729232
+ OPT| Predicted energy change [hartree]                            -0.0011695533
  OPT| Scaling factor                                                1.0000000000
- OPT| Step size                                                     0.0621783974
+ OPT| Step size                                                     0.0624472928
  OPT| Trust radius                                                  0.3779452266
  OPT| Decrease in energy                                                     YES
- OPT| Used time [s]                                                        2.266
+ OPT| Used time [s]                                                        2.628
  OPT|
- OPT| Maximum step size                                             0.0621783974
+ OPT| Maximum step size                                             0.0624472928
  OPT| Convergence limit for maximum step size                       0.0030000000
  OPT| Maximum step size is converged                                          NO
  OPT|
- OPT| RMS step size                                                 0.0310399671
+ OPT| RMS step size                                                 0.0312190292
  OPT| Convergence limit for RMS step size                           0.0015000000
  OPT| RMS step size is converged                                              NO
  OPT|
- OPT| Maximum gradient                                              0.0106801039
+ OPT| Maximum gradient                                              0.0107140992
  OPT| Convergence limit for maximum gradient                        0.0004500000
  OPT| Maximum gradient is converged                                           NO
  OPT|
- OPT| RMS gradient                                                  0.0053261807
+ OPT| RMS gradient                                                  0.0053563689
  OPT| Convergence limit for RMS gradient                            0.0003000000
  OPT| RMS gradient is converged                                               NO
  OPT|
- OPT| Pressure deviation [bar]                                 -73674.1880615267
+ OPT| Pressure deviation [bar]                                 -74102.1109210140
  OPT| Pressure tolerance [bar]                                    100.0000000000
  OPT| Pressure is converged                                                   NO
  OPT| **************************************************************************
- OPT| Estimated peak process memory after this step [MiB]                    477
+ OPT| Estimated peak process memory after this step [MiB]                    559
 
  --------------------------
  OPTIMIZATION STEP:      3
  --------------------------
- BFGS| Damped update, curvature ratio y.s/(s.B.s):     0.1420 (threshold 0.2)
+ BFGS| Damped update, curvature ratio y.s/(s.B.s):     0.1421 (threshold 0.2)
 
- CELL| Volume [angstrom^3]:                                            36.279894
- CELL| Vector a [angstrom]:       3.310     0.000     0.000   |a| =     3.310148
- CELL| Vector b [angstrom]:      -0.000     3.310     0.000   |b| =     3.310231
- CELL| Vector c [angstrom]:       0.000     0.000     3.311   |c| =     3.311009
- CELL| Angle (b,c), alpha [degree]:                                    89.998777
- CELL| Angle (a,c), beta  [degree]:                                    89.997871
- CELL| Angle (a,b), gamma [degree]:                                    90.007106
+ CELL| Volume [angstrom^3]:                                            36.246118
+ CELL| Vector a [angstrom]:       3.309     0.000     0.000   |a| =     3.309409
+ CELL| Vector b [angstrom]:      -0.000     3.309     0.000   |b| =     3.309419
+ CELL| Vector c [angstrom]:      -0.000    -0.000     3.309   |c| =     3.309477
+ CELL| Angle (b,c), alpha [degree]:                                    90.000206
+ CELL| Angle (a,c), beta  [degree]:                                    90.000366
+ CELL| Angle (a,b), gamma [degree]:                                    90.000312
  CELL| Numerically orthorhombic:                                              NO
  CELL| Periodicity                                                           XYZ
 
@@ -803,177 +818,176 @@
  RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
  RI-RS D_ll'^R cells R:                                                      559
  RI-RS D transpose-unique translations:                                      280
- D storage on rank 0 [MiB], explicit / folded:       9.83 /       4.92
+ D storage on rank 0 [MiB], explicit / folded:      39.30 /      19.69
  D_ll'^R Cell-image pairs          528 / 4186  12.6 %      Total time:     0.0 s
  D_ll'^R Cell-image pairs         2080 / 4186  49.7 %      Total time:     0.0 s
  D_ll'^R Cell-image pairs         4186 / 4186 100.0 %      Total time:     0.0 s
- RI-RS D construction, Exec. time:                                        0.01 s
+ RI-RS D construction, Exec. time:                                        0.02 s
  After distribution of D_ll'^R:
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
+ Available memory per MPI process                                         6.4 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS d_lP^R cells R:                                                       758
- RI-RS d_lP translations: 758 folded into 512 mesh blocks. Extra Gamma blocks: 0
- d_lP output storage on rank 0 [MiB], explicit / folded:       5.83 /       3.94
- d_lP memory budget per rank after reserve:                             4.862 GB
- d_lP analytic grid rows times RI functions                              2.1E+09
- d_lP analytic AO products times rows times RI functions                 7.5E+10
- d_lP estimated time of the analytic integrals                             0.2 s
- d_lP estimated analytic peak per rank:                                 0.029 GB
+ RI-RS d_lP^R cells R:                                                       775
+ RI-RS d_lP translations: 775 folded into 512 mesh blocks. Extra Gamma blocks: 0
+ d_lP output storage on rank 0 [MiB], explicit / folded:      11.92 /       7.88
+ d_lP memory budget per rank after reserve:                             5.449 GB
+ d_lP analytic grid rows times RI functions                              4.4E+09
+ d_lP analytic AO products times rows times RI functions                 1.6E+11
+ d_lP estimated time of the analytic integrals                             0.4 s
+ d_lP estimated analytic peak per rank:                                 0.059 GB
  d_lP analytic space-group operations:                                         4
  d_lP analytic pairs (mu0 nuS'):                                             532
  d_lP analytic pair data per rank [GB]:                                     0.00
  d_lP analytic ranks per group holding d_lP:                                   1
- d_lP analytic accumulator of rank 0 [GB]:                                  0.02
+ d_lP analytic accumulator of rank 0 [GB]:                                  0.03
  d_lP analytic integral buffers of the threads per rank [GB]:               0.00
- d_lP analytic symmetry-unique blocks of rank 0:                            3380
- d_lP analytic setup before the first block, time:                         0.2 s
- d_lP unique blocks done (rank 0)    9 / 3380   0.3 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   15 / 3380   0.4 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   35 / 3380   1.0 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  107 / 3380   3.2 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  344 / 3380  10.2 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0) 1018 / 3380  30.1 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2028 / 3380  60.0 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 3044 / 3380  90.1 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 3380 / 3380 100.0 %      Total time:     0.1 s
+ d_lP analytic symmetry-unique blocks of rank 0:                            3570
+ d_lP analytic setup before the first block, time:                         0.3 s
+ d_lP unique blocks done (rank 0)    6 / 3570   0.2 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   11 / 3570   0.3 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   36 / 3570   1.0 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  109 / 3570   3.1 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  366 / 3570  10.3 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 1073 / 3570  30.1 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 2143 / 3570  60.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 3214 / 3570  90.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 3570 / 3570 100.0 %      Total time:     0.2 s
  d_lP analytic unique-block integral evaluations (all ranks):            8.4E+03
  d_lP analytic integral blocks (a b S'|c T'):                            3.4E+04
  d_lP analytic integral blocks contracted:                               1.6E+04
- d_lP completed analytic integration, Exec. time:                          0.4 s
+ d_lP completed analytic integration, Exec. time:                          0.5 s
  RI-RS d_lP computation:                                                ANALYTIC
  After RI-RS d_lP computation
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
- Completed computing Z_lP(q), Exec. time:                                  0.4 s
-     1 NoMix/Diag. 0.40E+00    0.9     0.18888215       -14.9183760607 -1.49E+01
-     2 Broy./Diag. 0.40E+00    0.2     0.00303421       -14.9213830115 -3.01E-03
-     3 Broy./Diag. 0.40E+00    0.2     0.00026007       -14.9254595218 -4.08E-03
-     4 Broy./Diag. 0.40E+00    0.2     0.00001698       -14.9256754654 -2.16E-04
-     5 Broy./Diag. 0.40E+00    0.2     0.00003321       -14.9259893516 -3.14E-04
-     6 Broy./Diag. 0.40E+00    0.2     0.00000355       -14.9260030514 -1.37E-05
-     7 Broy./Diag. 0.40E+00    0.2     0.00000034       -14.9259998304  3.22E-06
+ Available memory per MPI process                                         6.4 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
+ Completed computing Z_lP(q), Exec. time:                                  0.7 s
+     1 NoMix/Diag. 0.40E+00    1.0     0.00373385       -14.9261005407 -1.49E+01
+     2 Broy./Diag. 0.40E+00    0.1     0.00226334       -14.9259566428  1.44E-04
+     3 Broy./Diag. 0.40E+00    0.1     0.00006104       -14.9261271174 -1.70E-04
+     4 Broy./Diag. 0.40E+00    0.1     0.00000808       -14.9261152974  1.18E-05
+     5 Broy./Diag. 0.40E+00    0.1     0.00000284       -14.9261094580  5.84E-06
+     6 Broy./Diag. 0.40E+00    0.1     0.00000042       -14.9261053661  4.09E-06
 
-  *** SCF run converged in     7 steps ***
+  *** SCF run converged in     6 steps ***
 
 
-  Electronic density on regular grids:         -4.8793893339        1.1206106661
+  Electronic density on regular grids:         -4.8793933520        1.1206066480
   Core density on regular grids:                6.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):           -5.4945737479       -4.3739634295
-  Total Rho_soft + Rho1_hard - Rho1_soft       -5.9999996523
-  Total charge density (r-space):               0.0000003477
-  Total Rho_soft + Rho0_soft (g-space):         0.0000003083
+  Hard and soft densities (Lebedev):           -5.4925057472       -4.3718991010
+  Total Rho_soft + Rho1_hard - Rho1_soft       -5.9999999982
+  Total charge density (r-space):               0.0000000018
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000000381
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:                -12.69426562982452
-  Core Hamiltonian energy:                                      0.62017170457796
-  Hartree energy:                                               3.07203344391821
-  Exchange-correlation energy:                                 -1.68134531560740
-  Hartree-Fock Exchange energy:                                -0.81163317814494
+  Core Hamiltonian energy:                                      0.62032222073356
+  Hartree energy:                                               3.07197737198977
+  Exchange-correlation energy:                                 -1.68143891636459
+  Hartree-Fock Exchange energy:                                -0.81174539529489
 
-  GAPW| Exc from hard and soft atomic rho1:                    -1.16679142622146
-  GAPW| local Eh = 1 center integrals:                         -2.26416942906457
+  GAPW| Exc from hard and soft atomic rho1:                    -1.16678705237540
+  GAPW| local Eh = 1 center integrals:                         -2.26416796497497
 
-  Total energy:                                               -14.92599983036672
+  Total energy:                                               -14.92610536611104
  RI-RS D_ll'^R cells R:                                                      559
  RI-RS D transpose-unique translations:                                      280
- D storage on rank 0 [MiB], explicit / folded:       9.83 /       4.92
+ D storage on rank 0 [MiB], explicit / folded:      39.30 /      19.69
  D_ll'^R Cell-image pairs          528 / 4186  12.6 %      Total time:     0.0 s
  D_ll'^R Cell-image pairs         2080 / 4186  49.7 %      Total time:     0.0 s
  D_ll'^R Cell-image pairs         4186 / 4186 100.0 %      Total time:     0.0 s
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
  RI-RS forces: ranks per rank group holding B(q) of all q:                     1
- d_lP derivative B(T) of rank 0 [GB]:                                       0.02
+ d_lP derivative B(T) of rank 0 [GB]:                                       0.03
  d_lP derivative integral buffers of the threads of rank 0 [GB]:            0.00
  d_lP derivative space-group operations:                                       4
- d_lP derivative symmetry-unique blocks of rank 0:                          4572
- d_lP derivative orbits (rank 0)     5 / 4572   0.1 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    17 / 4572   0.4 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    46 / 4572   1.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   139 / 4572   3.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   459 / 4572  10.0 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  1373 / 4572  30.0 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  2744 / 4572  60.0 %      Total time:     0.2 s
- d_lP derivative orbits (rank 0)  4116 / 4572  90.0 %      Total time:     0.2 s
- d_lP derivative orbits (rank 0)  4572 / 4572 100.0 %      Total time:     0.2 s
+ d_lP derivative symmetry-unique blocks of rank 0:                          4792
+ d_lP derivative orbits (rank 0)     7 / 4792   0.1 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    19 / 4792   0.4 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    50 / 4792   1.0 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)   147 / 4792   3.1 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)   483 / 4792  10.1 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  1441 / 4792  30.1 %      Total time:     0.2 s
+ d_lP derivative orbits (rank 0)  2878 / 4792  60.1 %      Total time:     0.3 s
+ d_lP derivative orbits (rank 0)  4313 / 4792  90.0 %      Total time:     0.3 s
+ d_lP derivative orbits (rank 0)  4792 / 4792 100.0 %      Total time:     0.3 s
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.925999371174086
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.926104696240152
 
  STRESS| Analytical stress tensor [bar]
  STRESS|                        x                   y                   z
- STRESS|      x       -2.24597377401E+04   5.46753045509E+02   3.43298380148E+02
- STRESS|      y        5.46753045509E+02  -2.28298213050E+04   2.03740771125E+02
- STRESS|      z        3.43298380148E+02   2.03740771125E+02  -2.34113366372E+04
- STRESS| 1/3 Trace                                            -2.29002985607E+04
- STRESS| Determinant                                          -1.19935070472E+13
+ STRESS|      x       -2.31374319260E+04  -2.30504791520E+00  -5.64551109633E+00
+ STRESS|      y       -2.30504791520E+00  -2.31293927340E+04  -4.83594390254E+00
+ STRESS|      z       -5.64551109633E+00  -4.83594390254E+00  -2.31446969509E+04
+ STRESS| 1/3 Trace                                            -2.31371738703E+04
+ STRESS| Determinant                                          -1.23859931065E+13
 
  STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
  STRESS|                        1                   2                   3
- STRESS| Eigenvalues  -2.35238964755E+04  -2.32183865781E+04  -2.19586126287E+04
- STRESS|      x          -0.276705932147     -0.550141203488      0.787894969739
- STRESS|      y          -0.063491705302      0.828583561203      0.556253616134
- STRESS|      z           0.958854853704     -0.103893880135      0.264203389831
+ STRESS| Eigenvalues  -2.31492211187E+04  -2.31343633374E+04  -2.31279371547E+04
+ STRESS|      x           0.457953037452      0.884818028926     -0.085884056591
+ STRESS|      y           0.260529595032     -0.041215008928      0.964585741731
+ STRESS|      z           0.849943142569     -0.464110308792     -0.249395821280
 
  OPT| **************************************************************************
  OPT| Step number                                                              3
  OPT| Optimization method                                                   BFGS
- OPT| Total energy [hartree]                                      -14.9259993712
- OPT| Internal pressure [bar]                                  -22900.2985607488
- OPT| Effective energy change [hartree]                            -0.0054711581
- OPT| Predicted energy change [hartree]                            -0.0042552308
+ OPT| Total energy [hartree]                                      -14.9261046962
+ OPT| Internal pressure [bar]                                  -23137.1738702768
+ OPT| Effective energy change [hartree]                            -0.0055390182
+ OPT| Predicted energy change [hartree]                            -0.0043036032
  OPT| Scaling factor                                                1.0000000000
- OPT| Step size                                                     0.2667859581
+ OPT| Step size                                                     0.2678569408
  OPT| Trust radius                                                  0.3779452266
  OPT| Decrease in energy                                                     YES
- OPT| Used time [s]                                                        3.510
+ OPT| Used time [s]                                                        2.836
  OPT|
- OPT| Maximum step size                                             0.2667859581
+ OPT| Maximum step size                                             0.2678569408
  OPT| Convergence limit for maximum step size                       0.0030000000
  OPT| Maximum step size is converged                                          NO
  OPT|
- OPT| RMS step size                                                 0.1331546427
+ OPT| RMS step size                                                 0.1339092233
  OPT| Convergence limit for RMS step size                           0.0015000000
  OPT| RMS step size is converged                                              NO
  OPT|
- OPT| Maximum gradient                                              0.0031138011
+ OPT| Maximum gradient                                              0.0030768957
  OPT| Convergence limit for maximum gradient                        0.0004500000
  OPT| Maximum gradient is converged                                           NO
  OPT|
- OPT| RMS gradient                                                  0.0015236058
+ OPT| RMS gradient                                                  0.0015379675
  OPT| Convergence limit for RMS gradient                            0.0003000000
  OPT| RMS gradient is converged                                               NO
  OPT|
- OPT| Pressure deviation [bar]                                 -22901.3118107488
+ OPT| Pressure deviation [bar]                                 -23138.1871202768
  OPT| Pressure tolerance [bar]                                    100.0000000000
  OPT| Pressure is converged                                                   NO
  OPT| **************************************************************************
- OPT| Estimated peak process memory after this step [MiB]                    488
+ OPT| Estimated peak process memory after this step [MiB]                    565
 
  --------------------------
  OPTIMIZATION STEP:      4
  --------------------------
 
- CELL| Volume [angstrom^3]:                                            34.455777
- CELL| Vector a [angstrom]:       3.254     0.000     0.000   |a| =     3.253656
- CELL| Vector b [angstrom]:      -0.000     3.254     0.000   |b| =     3.253729
- CELL| Vector c [angstrom]:       0.000     0.000     3.255   |c| =     3.254685
- CELL| Angle (b,c), alpha [degree]:                                    89.998043
- CELL| Angle (a,c), beta  [degree]:                                    89.996592
- CELL| Angle (a,b), gamma [degree]:                                    90.008461
+ CELL| Volume [angstrom^3]:                                            34.402701
+ CELL| Vector a [angstrom]:       3.252     0.000     0.000   |a| =     3.252318
+ CELL| Vector b [angstrom]:      -0.000     3.252     0.000   |b| =     3.252332
+ CELL| Vector c [angstrom]:      -0.000    -0.000     3.252   |c| =     3.252406
+ CELL| Angle (b,c), alpha [degree]:                                    90.000282
+ CELL| Angle (a,c), beta  [degree]:                                    90.000494
+ CELL| Angle (a,b), gamma [degree]:                                    90.000418
  CELL| Numerically orthorhombic:                                              NO
  CELL| Periodicity                                                           XYZ
 
@@ -1003,177 +1017,179 @@
  
  RI-RS grid: grid of the first geometry, fixed relative to the atoms
  RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
- RI-RS D_ll'^R cells R:                                                      595
- RI-RS D transpose-unique translations:                                      298
- D storage on rank 0 [MiB], explicit / folded:      10.46 /       5.24
- D_ll'^R Cell-image pairs          528 / 4371  12.1 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4371  47.6 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4371 / 4371 100.0 %      Total time:     0.0 s
- RI-RS D construction, Exec. time:                                        0.01 s
+ RI-RS D_ll'^R cells R:                                                      635
+ RI-RS D transpose-unique translations:                                      318
+ D storage on rank 0 [MiB], explicit / folded:      44.65 /      22.36
+ D_ll'^R Cell-image pairs          528 / 4753  11.1 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4753  43.8 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4656 / 4753  98.0 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4753 / 4753 100.0 %      Total time:     0.0 s
+ RI-RS D construction, Exec. time:                                        0.02 s
  After distribution of D_ll'^R:
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
+ Available memory per MPI process                                         6.4 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS d_lP^R cells R:                                                       786
- RI-RS d_lP translations: 786 folded into 512 mesh blocks. Extra Gamma blocks: 0
- d_lP output storage on rank 0 [MiB], explicit / folded:       6.04 /       3.94
- d_lP memory budget per rank after reserve:                             4.866 GB
- d_lP analytic grid rows times RI functions                              2.4E+09
- d_lP analytic AO products times rows times RI functions                 8.7E+10
- d_lP estimated time of the analytic integrals                             0.2 s
- d_lP estimated analytic peak per rank:                                 0.029 GB
+ RI-RS d_lP^R cells R:                                                       796
+ RI-RS d_lP translations: 796 folded into 512 mesh blocks. Extra Gamma blocks: 0
+ d_lP output storage on rank 0 [MiB], explicit / folded:      12.24 /       7.88
+ d_lP memory budget per rank after reserve:                             5.450 GB
+ d_lP analytic grid rows times RI functions                              5.0E+09
+ d_lP analytic AO products times rows times RI functions                 1.8E+11
+ d_lP estimated time of the analytic integrals                             0.4 s
+ d_lP estimated analytic peak per rank:                                 0.059 GB
  d_lP analytic space-group operations:                                         4
- d_lP analytic pairs (mu0 nuS'):                                             536
+ d_lP analytic pairs (mu0 nuS'):                                             538
  d_lP analytic pair data per rank [GB]:                                     0.00
  d_lP analytic ranks per group holding d_lP:                                   1
- d_lP analytic accumulator of rank 0 [GB]:                                  0.02
+ d_lP analytic accumulator of rank 0 [GB]:                                  0.03
  d_lP analytic integral buffers of the threads per rank [GB]:               0.00
- d_lP analytic symmetry-unique blocks of rank 0:                            3746
- d_lP analytic setup before the first block, time:                         0.2 s
- d_lP unique blocks done (rank 0)    8 / 3746   0.2 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   13 / 3746   0.3 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   41 / 3746   1.1 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  113 / 3746   3.0 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  378 / 3746  10.1 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0) 1125 / 3746  30.0 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2249 / 3746  60.0 %      Total time:     0.2 s
- d_lP unique blocks done (rank 0) 3373 / 3746  90.0 %      Total time:     0.2 s
- d_lP unique blocks done (rank 0) 3746 / 3746 100.0 %      Total time:     0.2 s
+ d_lP analytic symmetry-unique blocks of rank 0:                            3925
+ d_lP analytic setup before the first block, time:                         0.3 s
+ d_lP unique blocks done (rank 0)    4 / 3925   0.1 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   12 / 3925   0.3 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   42 / 3925   1.1 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  118 / 3925   3.0 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  397 / 3925  10.1 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 1178 / 3925  30.0 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 2361 / 3925  60.2 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 3534 / 3925  90.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 3925 / 3925 100.0 %      Total time:     0.2 s
  d_lP analytic unique-block integral evaluations (all ranks):            9.3E+03
  d_lP analytic integral blocks (a b S'|c T'):                            3.7E+04
  d_lP analytic integral blocks contracted:                               1.7E+04
- d_lP completed analytic integration, Exec. time:                          0.4 s
+ d_lP completed analytic integration, Exec. time:                          0.6 s
  RI-RS d_lP computation:                                                ANALYTIC
  After RI-RS d_lP computation
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
- Completed computing Z_lP(q), Exec. time:                                  0.5 s
-     1 Broy./Diag. 0.40E+00    1.0     0.00236471       -14.9265074256 -1.49E+01
-     2 Broy./Diag. 0.40E+00    0.3     0.00007860       -14.9267358177 -2.28E-04
-     3 Broy./Diag. 0.40E+00    0.3     0.00001114       -14.9265375234  1.98E-04
-     4 Broy./Diag. 0.40E+00    0.3     0.00000153       -14.9265085154  2.90E-05
-     5 Broy./Diag. 0.40E+00    0.3     0.00000031       -14.9265091592 -6.44E-07
+ Available memory per MPI process                                         6.4 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
+ Completed computing Z_lP(q), Exec. time:                                  0.7 s
+     1 NoMix/Diag. 0.40E+00    1.0     0.00048863       -14.9266028511 -1.49E+01
+     2 Broy./Diag. 0.40E+00    0.1     0.00030247       -14.9265894461  1.34E-05
+     3 Broy./Diag. 0.40E+00    0.1     0.00000556       -14.9266044395 -1.50E-05
+     4 Broy./Diag. 0.40E+00    0.1     0.00000238       -14.9266029713  1.47E-06
+     5 Broy./Diag. 0.40E+00    0.1     0.00000019       -14.9266030537 -8.24E-08
 
   *** SCF run converged in     5 steps ***
 
 
-  Electronic density on regular grids:         -4.8786890170        1.1213109830
+  Electronic density on regular grids:         -4.8786850090        1.1213149910
   Core density on regular grids:                6.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):           -5.5240450905       -4.4027320726
-  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000020349
-  Total charge density (r-space):              -0.0000020349
-  Total Rho_soft + Rho0_soft (g-space):        -0.0000020863
+  Hard and soft densities (Lebedev):           -5.5286484771       -4.4073334992
+  Total Rho_soft + Rho1_hard - Rho1_soft       -5.9999999869
+  Total charge density (r-space):               0.0000000131
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000000393
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:                -12.69426562982452
-  Core Hamiltonian energy:                                      0.63179712279376
-  Hartree energy:                                               3.06588129325795
-  Exchange-correlation energy:                                 -1.68636318821795
-  Hartree-Fock Exchange energy:                                -0.81318981166717
+  Core Hamiltonian energy:                                      0.63212023989860
+  Hartree energy:                                               3.06574513776299
+  Exchange-correlation energy:                                 -1.68652097741042
+  Hartree-Fock Exchange energy:                                -0.81332659768951
 
-  GAPW| Exc from hard and soft atomic rho1:                    -1.16770324533673
-  GAPW| local Eh = 1 center integrals:                         -2.26266570017732
+  GAPW| Exc from hard and soft atomic rho1:                    -1.16770635290883
+  GAPW| local Eh = 1 center integrals:                         -2.26264887349277
 
-  Total energy:                                               -14.92650915917198
- RI-RS D_ll'^R cells R:                                                      595
- RI-RS D transpose-unique translations:                                      298
- D storage on rank 0 [MiB], explicit / folded:      10.46 /       5.24
- D_ll'^R Cell-image pairs          528 / 4371  12.1 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4371  47.6 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4371 / 4371 100.0 %      Total time:     0.0 s
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
+  Total energy:                                               -14.92660305366447
+ RI-RS D_ll'^R cells R:                                                      635
+ RI-RS D transpose-unique translations:                                      318
+ D storage on rank 0 [MiB], explicit / folded:      44.65 /      22.36
+ D_ll'^R Cell-image pairs          528 / 4753  11.1 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4753  43.8 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4656 / 4753  98.0 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4753 / 4753 100.0 %      Total time:     0.0 s
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
  RI-RS forces: ranks per rank group holding B(q) of all q:                     1
- d_lP derivative B(T) of rank 0 [GB]:                                       0.02
+ d_lP derivative B(T) of rank 0 [GB]:                                       0.03
  d_lP derivative integral buffers of the threads of rank 0 [GB]:            0.00
  d_lP derivative space-group operations:                                       4
- d_lP derivative symmetry-unique blocks of rank 0:                          5091
- d_lP derivative orbits (rank 0)     6 / 5091   0.1 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    16 / 5091   0.3 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    51 / 5091   1.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   154 / 5091   3.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   512 / 5091  10.1 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  1530 / 5091  30.1 %      Total time:     0.2 s
- d_lP derivative orbits (rank 0)  3056 / 5091  60.0 %      Total time:     0.3 s
- d_lP derivative orbits (rank 0)  4583 / 5091  90.0 %      Total time:     0.3 s
- d_lP derivative orbits (rank 0)  5091 / 5091 100.0 %      Total time:     0.3 s
+ d_lP derivative symmetry-unique blocks of rank 0:                          5306
+ d_lP derivative orbits (rank 0)    12 / 5306   0.2 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    21 / 5306   0.4 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    54 / 5306   1.0 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)   163 / 5306   3.1 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)   533 / 5306  10.0 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  1597 / 5306  30.1 %      Total time:     0.2 s
+ d_lP derivative orbits (rank 0)  3186 / 5306  60.0 %      Total time:     0.3 s
+ d_lP derivative orbits (rank 0)  4782 / 5306  90.1 %      Total time:     0.3 s
+ d_lP derivative orbits (rank 0)  5306 / 5306 100.0 %      Total time:     0.3 s
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.926509666778282
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.926602957885750
 
  STRESS| Analytical stress tensor [bar]
  STRESS|                        x                   y                   z
- STRESS|      x       -7.43524979873E+02  -2.70379096896E+02  -1.87397137182E+02
- STRESS|      y       -2.70379096896E+02  -7.57342154991E+02  -8.72553457954E+01
- STRESS|      z       -1.87397137182E+02  -8.72553457954E+01  -5.44111664894E+02
- STRESS| 1/3 Trace                                            -6.81659599919E+02
- STRESS| Determinant                                          -2.43198828676E+08
+ STRESS|      x       -2.75168213715E+01   2.07302981210E+00  -3.98331977661E+00
+ STRESS|      y        2.07302981210E+00  -2.10515530869E+01  -9.58116934116E+00
+ STRESS|      z       -3.98331977661E+00  -9.58116934116E+00  -4.88775099738E+01
+ STRESS| 1/3 Trace                                            -3.24819614774E+01
+ STRESS| Determinant                                          -2.50850489793E+04
 
  STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
  STRESS|                        1                   2                   3
- STRESS| Eigenvalues  -1.09040875171E+03  -5.46324440436E+02  -4.08245607611E+02
- STRESS|      x           0.685363646233      0.327959780083      0.650168482064
- STRESS|      y           0.644946642626     -0.687935734476     -0.332848694448
- STRESS|      z           0.338113147610      0.647446374519     -0.683002702436
+ STRESS| Eigenvalues  -5.22728550274E+01  -2.80877805322E+01  -1.70852488727E+01
+ STRESS|      x           0.129211832914      0.945891871423      0.297645543911
+ STRESS|      y           0.283065409160     -0.322856185702      0.903126711758
+ STRESS|      z           0.950356920516     -0.032441500108     -0.309466109128
 
  OPT| **************************************************************************
  OPT| Step number                                                              4
  OPT| Optimization method                                                   BFGS
- OPT| Total energy [hartree]                                      -14.9265096668
- OPT| Internal pressure [bar]                                    -681.6595999192
- OPT| Effective energy change [hartree]                            -0.0005102956
- OPT| Predicted energy change [hartree]                            -0.0004873442
+ OPT| Total energy [hartree]                                      -14.9266029579
+ OPT| Internal pressure [bar]                                     -32.4819614774
+ OPT| Effective energy change [hartree]                            -0.0004982616
+ OPT| Predicted energy change [hartree]                            -0.0004977078
  OPT| Scaling factor                                                1.0000000000
- OPT| Step size                                                     0.1067740109
+ OPT| Step size                                                     0.1078863661
  OPT| Trust radius                                                  0.3779452266
  OPT| Decrease in energy                                                     YES
- OPT| Used time [s]                                                        3.297
+ OPT| Used time [s]                                                        2.870
  OPT|
- OPT| Maximum step size                                             0.1067740109
+ OPT| Maximum step size                                             0.1078863661
  OPT| Convergence limit for maximum step size                       0.0030000000
  OPT| Maximum step size is converged                                          NO
  OPT|
- OPT| RMS step size                                                 0.0533272074
+ OPT| RMS step size                                                 0.0539356636
  OPT| Convergence limit for RMS step size                           0.0015000000
  OPT| RMS step size is converged                                              NO
  OPT|
- OPT| Maximum gradient                                              0.0000974747
+ OPT| Maximum gradient                                              0.0000064054
  OPT| Convergence limit for maximum gradient                        0.0004500000
  OPT| Maximum gradient is converged                                          YES
  OPT|
- OPT| RMS gradient                                                  0.0000460802
+ OPT| RMS gradient                                                  0.0000023151
  OPT| Convergence limit for RMS gradient                            0.0003000000
  OPT| RMS gradient is converged                                              YES
  OPT|
- OPT| Pressure deviation [bar]                                   -682.6728499192
+ OPT| Pressure deviation [bar]                                    -33.4952114774
  OPT| Pressure tolerance [bar]                                    100.0000000000
- OPT| Pressure is converged                                                   NO
+ OPT| Pressure is converged                                                  YES
  OPT| **************************************************************************
- OPT| Estimated peak process memory after this step [MiB]                    493
+ OPT| Estimated peak process memory after this step [MiB]                    579
 
  --------------------------
  OPTIMIZATION STEP:      5
  --------------------------
 
- CELL| Volume [angstrom^3]:                                            34.402604
- CELL| Vector a [angstrom]:       3.252     0.000     0.000   |a| =     3.251975
- CELL| Vector b [angstrom]:      -0.001     3.252     0.000   |b| =     3.252047
- CELL| Vector c [angstrom]:       0.000     0.000     3.253   |c| =     3.253024
- CELL| Angle (b,c), alpha [degree]:                                    89.998136
- CELL| Angle (a,c), beta  [degree]:                                    89.996797
- CELL| Angle (a,b), gamma [degree]:                                    90.008856
+ CELL| Volume [angstrom^3]:                                            34.400165
+ CELL| Vector a [angstrom]:       3.252     0.000     0.000   |a| =     3.252238
+ CELL| Vector b [angstrom]:      -0.000     3.252     0.000   |b| =     3.252253
+ CELL| Vector c [angstrom]:      -0.000    -0.000     3.252   |c| =     3.252325
+ CELL| Angle (b,c), alpha [degree]:                                    90.000293
+ CELL| Angle (a,c), beta  [degree]:                                    90.000499
+ CELL| Angle (a,b), gamma [degree]:                                    90.000416
  CELL| Numerically orthorhombic:                                              NO
  CELL| Periodicity                                                           XYZ
 
@@ -1203,384 +1219,185 @@
  
  RI-RS grid: grid of the first geometry, fixed relative to the atoms
  RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
- RI-RS D_ll'^R cells R:                                                      595
- RI-RS D transpose-unique translations:                                      298
- D storage on rank 0 [MiB], explicit / folded:      10.46 /       5.24
- D_ll'^R Cell-image pairs          528 / 4371  12.1 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4371  47.6 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4371 / 4371 100.0 %      Total time:     0.0 s
- RI-RS D construction, Exec. time:                                        0.01 s
+ RI-RS D_ll'^R cells R:                                                      635
+ RI-RS D transpose-unique translations:                                      318
+ D storage on rank 0 [MiB], explicit / folded:      44.65 /      22.36
+ D_ll'^R Cell-image pairs          528 / 4753  11.1 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4753  43.8 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4656 / 4753  98.0 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4753 / 4753 100.0 %      Total time:     0.0 s
+ RI-RS D construction, Exec. time:                                        0.02 s
  After distribution of D_ll'^R:
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
+ Available memory per MPI process                                         6.5 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS d_lP^R cells R:                                                       787
- RI-RS d_lP translations: 787 folded into 512 mesh blocks. Extra Gamma blocks: 0
- d_lP output storage on rank 0 [MiB], explicit / folded:       6.05 /       3.94
- d_lP memory budget per rank after reserve:                             4.882 GB
- d_lP analytic grid rows times RI functions                              2.4E+09
- d_lP analytic AO products times rows times RI functions                 8.7E+10
- d_lP estimated time of the analytic integrals                             0.2 s
- d_lP estimated analytic peak per rank:                                 0.029 GB
+ RI-RS d_lP^R cells R:                                                       796
+ RI-RS d_lP translations: 796 folded into 512 mesh blocks. Extra Gamma blocks: 0
+ d_lP output storage on rank 0 [MiB], explicit / folded:      12.24 /       7.88
+ d_lP memory budget per rank after reserve:                             5.465 GB
+ d_lP analytic grid rows times RI functions                              5.0E+09
+ d_lP analytic AO products times rows times RI functions                 1.8E+11
+ d_lP estimated time of the analytic integrals                             0.4 s
+ d_lP estimated analytic peak per rank:                                 0.059 GB
  d_lP analytic space-group operations:                                         4
- d_lP analytic pairs (mu0 nuS'):                                             536
+ d_lP analytic pairs (mu0 nuS'):                                             538
  d_lP analytic pair data per rank [GB]:                                     0.00
  d_lP analytic ranks per group holding d_lP:                                   1
- d_lP analytic accumulator of rank 0 [GB]:                                  0.02
+ d_lP analytic accumulator of rank 0 [GB]:                                  0.03
  d_lP analytic integral buffers of the threads per rank [GB]:               0.00
- d_lP analytic symmetry-unique blocks of rank 0:                            3756
+ d_lP analytic symmetry-unique blocks of rank 0:                            3925
  d_lP analytic setup before the first block, time:                         0.3 s
- d_lP unique blocks done (rank 0)    6 / 3756   0.2 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   14 / 3756   0.4 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   38 / 3756   1.0 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  114 / 3756   3.0 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  378 / 3756  10.1 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0) 1127 / 3756  30.0 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2255 / 3756  60.0 %      Total time:     0.2 s
- d_lP unique blocks done (rank 0) 3384 / 3756  90.1 %      Total time:     0.2 s
- d_lP unique blocks done (rank 0) 3756 / 3756 100.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0)    6 / 3925   0.2 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   12 / 3925   0.3 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   41 / 3925   1.0 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  122 / 3925   3.1 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  393 / 3925  10.0 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 1179 / 3925  30.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 2356 / 3925  60.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 3540 / 3925  90.2 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 3925 / 3925 100.0 %      Total time:     0.2 s
  d_lP analytic unique-block integral evaluations (all ranks):            9.3E+03
  d_lP analytic integral blocks (a b S'|c T'):                            3.7E+04
  d_lP analytic integral blocks contracted:                               1.7E+04
- d_lP completed analytic integration, Exec. time:                          0.5 s
+ d_lP completed analytic integration, Exec. time:                          0.6 s
  RI-RS d_lP computation:                                                ANALYTIC
  After RI-RS d_lP computation
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
- Completed computing Z_lP(q), Exec. time:                                  0.5 s
-     1 Broy./Diag. 0.40E+00    1.0     0.05393181       -14.9252758172 -1.49E+01
-     2 Broy./Diag. 0.40E+00    0.3     0.00055423       -14.9268647216 -1.59E-03
-     3 Broy./Diag. 0.40E+00    0.3     0.00017893       -14.9260674588  7.97E-04
-     4 Broy./Diag. 0.40E+00    0.3     0.00003179       -14.9262608129 -1.93E-04
-     5 Broy./Diag. 0.40E+00    0.2     0.00001822       -14.9264890025 -2.28E-04
-     6 Broy./Diag. 0.40E+00    0.3     0.00000031       -14.9265128672 -2.39E-05
-
-  *** SCF run converged in     6 steps ***
-
-
-  Electronic density on regular grids:         -4.8786624625        1.1213375375
-  Core density on regular grids:                6.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):           -5.5250889842       -4.4037545305
-  Total Rho_soft + Rho1_hard - Rho1_soft       -5.9999969163
-  Total charge density (r-space):               0.0000030837
-  Total Rho_soft + Rho0_soft (g-space):         0.0000030313
-
-  Overlap energy of the core charge distribution:               0.00000000000000
-  Self energy of the core charge distribution:                -12.69426562982452
-  Core Hamiltonian energy:                                      0.63217015104945
-  Hartree energy:                                               3.06568586069762
-  Exchange-correlation energy:                                 -1.68651586630576
-  Hartree-Fock Exchange energy:                                -0.81323717738437
-
-  GAPW| Exc from hard and soft atomic rho1:                    -1.16773110012382
-  GAPW| local Eh = 1 center integrals:                         -2.26261910535382
-
-  Total energy:                                               -14.92651286724521
- RI-RS D_ll'^R cells R:                                                      595
- RI-RS D transpose-unique translations:                                      298
- D storage on rank 0 [MiB], explicit / folded:      10.46 /       5.24
- D_ll'^R Cell-image pairs          528 / 4371  12.1 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4371  47.6 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4371 / 4371 100.0 %      Total time:     0.0 s
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
- Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS forces: ranks per rank group holding B(q) of all q:                     1
- d_lP derivative B(T) of rank 0 [GB]:                                       0.02
- d_lP derivative integral buffers of the threads of rank 0 [GB]:            0.00
- d_lP derivative space-group operations:                                       4
- d_lP derivative symmetry-unique blocks of rank 0:                          5109
- d_lP derivative orbits (rank 0)     7 / 5109   0.1 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    18 / 5109   0.4 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    53 / 5109   1.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   154 / 5109   3.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   513 / 5109  10.0 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  1534 / 5109  30.0 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  3066 / 5109  60.0 %      Total time:     0.2 s
- d_lP derivative orbits (rank 0)  4599 / 5109  90.0 %      Total time:     0.2 s
- d_lP derivative orbits (rank 0)  5109 / 5109 100.0 %      Total time:     0.2 s
-
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.926510071975144
-
- STRESS| Analytical stress tensor [bar]
- STRESS|                        x                   y                   z
- STRESS|      x       -3.49015539578E+01  -2.56722088651E+02  -1.79696331569E+02
- STRESS|      y       -2.56722088651E+02  -4.87732189616E+01  -7.85579233045E+01
- STRESS|      z       -1.79696331569E+02  -7.85579233045E+01   1.57222510736E+02
- STRESS| 1/3 Trace                                             2.45159126054E+01
- STRESS| Determinant                                          -1.55520658217E+07
-
- STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
- STRESS|                        1                   2                   3
- STRESS| Eigenvalues  -3.63215724247E+02   1.48575787907E+02   2.88187674156E+02
- STRESS|      x           0.687284268721      0.332042669814      0.646055724680
- STRESS|      y           0.644723063802     -0.688567203138     -0.331974965569
- STRESS|      z           0.334622929535      0.644688197647     -0.687316974069
-
- OPT| **************************************************************************
- OPT| Step number                                                              5
- OPT| Optimization method                                                   BFGS
- OPT| Total energy [hartree]                                      -14.9265100720
- OPT| Internal pressure [bar]                                      24.5159126054
- OPT| Effective energy change [hartree]                            -0.0000004052
- OPT| Predicted energy change [hartree]                            -0.0000004179
- OPT| Scaling factor                                                1.0000000000
- OPT| Step size                                                     0.0031786906
- OPT| Trust radius                                                  0.3779452266
- OPT| Decrease in energy                                                     YES
- OPT| Used time [s]                                                        3.625
- OPT|
- OPT| Maximum step size                                             0.0031786906
- OPT| Convergence limit for maximum step size                       0.0030000000
- OPT| Maximum step size is converged                                          NO
- OPT|
- OPT| RMS step size                                                 0.0015825118
- OPT| Convergence limit for RMS step size                           0.0015000000
- OPT| RMS step size is converged                                              NO
- OPT|
- OPT| Maximum gradient                                              0.0000329631
- OPT| Convergence limit for maximum gradient                        0.0004500000
- OPT| Maximum gradient is converged                                          YES
- OPT|
- OPT| RMS gradient                                                  0.0000134925
- OPT| Convergence limit for RMS gradient                            0.0003000000
- OPT| RMS gradient is converged                                              YES
- OPT|
- OPT| Pressure deviation [bar]                                     23.5026626054
- OPT| Pressure tolerance [bar]                                    100.0000000000
- OPT| Pressure is converged                                                  YES
- OPT| **************************************************************************
- OPT| Estimated peak process memory after this step [MiB]                    505
-
- --------------------------
- OPTIMIZATION STEP:      6
- --------------------------
-
- CELL| Volume [angstrom^3]:                                            34.404210
- CELL| Vector a [angstrom]:       3.252     0.000     0.000   |a| =     3.252022
- CELL| Vector b [angstrom]:      -0.001     3.252     0.000   |b| =     3.252093
- CELL| Vector c [angstrom]:       0.000     0.000     3.253   |c| =     3.253084
- CELL| Angle (b,c), alpha [degree]:                                    89.998227
- CELL| Angle (a,c), beta  [degree]:                                    89.997007
- CELL| Angle (a,b), gamma [degree]:                                    90.009153
- CELL| Numerically orthorhombic:                                              NO
- CELL| Periodicity                                                           XYZ
-
- Extrapolation method: GEXT_PROJ
-
- Number of electrons:                                                          6
- Number of occupied orbitals:                                                  3
- Number of molecular orbitals:                                                 3
-
- Number of orbital functions:                                                 12
- Number of independent orbital functions:                                     12
-
-
- SCF WAVEFUNCTION OPTIMIZATION
-
-  Step     Update method      Time    Convergence         Total energy    Change
-  ------------------------------------------------------------------------------
- AUTO_RI| Requested number of RI functions:                                   36
- AUTO_RI| Functions in the reference RI pool:                                 68
- AUTO_RI| Contraction of the RI basis of the first geometry
- 
- AUTO_RI| Number of automatic RI functions for χ, ε, W:                       42
- AUTO_RI| Total RI basis optimization time:                                0.0 s
- RI-RS basis radii (Å):
-     Kind  Elem     r_AO (Å)     r_RI (Å)
-        1    Li        6.5563        4.6360
- 
- RI-RS grid: grid of the first geometry, fixed relative to the atoms
- RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
- RI-RS D_ll'^R cells R:                                                      595
- RI-RS D transpose-unique translations:                                      298
- D storage on rank 0 [MiB], explicit / folded:      10.46 /       5.24
- D_ll'^R Cell-image pairs          528 / 4371  12.1 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4371  47.6 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4371 / 4371 100.0 %      Total time:     0.0 s
- RI-RS D construction, Exec. time:                                        0.01 s
- After distribution of D_ll'^R:
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
- Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS d_lP^R cells R:                                                       787
- RI-RS d_lP translations: 787 folded into 512 mesh blocks. Extra Gamma blocks: 0
- d_lP output storage on rank 0 [MiB], explicit / folded:       6.05 /       3.94
- d_lP memory budget per rank after reserve:                             4.885 GB
- d_lP analytic grid rows times RI functions                              2.4E+09
- d_lP analytic AO products times rows times RI functions                 8.7E+10
- d_lP estimated time of the analytic integrals                             0.2 s
- d_lP estimated analytic peak per rank:                                 0.029 GB
- d_lP analytic space-group operations:                                         4
- d_lP analytic pairs (mu0 nuS'):                                             536
- d_lP analytic pair data per rank [GB]:                                     0.00
- d_lP analytic ranks per group holding d_lP:                                   1
- d_lP analytic accumulator of rank 0 [GB]:                                  0.02
- d_lP analytic integral buffers of the threads per rank [GB]:               0.00
- d_lP analytic symmetry-unique blocks of rank 0:                            3756
- d_lP analytic setup before the first block, time:                         0.3 s
- d_lP unique blocks done (rank 0)    5 / 3756   0.1 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   21 / 3756   0.6 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   45 / 3756   1.2 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  114 / 3756   3.0 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  381 / 3756  10.1 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 1130 / 3756  30.1 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2255 / 3756  60.0 %      Total time:     0.2 s
- d_lP unique blocks done (rank 0) 3384 / 3756  90.1 %      Total time:     0.2 s
- d_lP unique blocks done (rank 0) 3756 / 3756 100.0 %      Total time:     0.2 s
- d_lP analytic unique-block integral evaluations (all ranks):            9.3E+03
- d_lP analytic integral blocks (a b S'|c T'):                            3.7E+04
- d_lP analytic integral blocks contracted:                               1.7E+04
- d_lP completed analytic integration, Exec. time:                          0.5 s
- RI-RS d_lP computation:                                                ANALYTIC
- After RI-RS d_lP computation
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
- Completed computing Z_lP(q), Exec. time:                                  0.5 s
-     1 Broy./Diag. 0.40E+00    1.1     0.00000051       -14.9265100759 -1.49E+01
+ Available memory per MPI process                                         6.5 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
+ Completed computing Z_lP(q), Exec. time:                                  0.7 s
+     1 NoMix/Diag. 0.40E+00    1.1     0.00000016       -14.9266029588 -1.49E+01
 
   *** SCF run converged in     1 steps ***
 
 
-  Electronic density on regular grids:         -4.8786661263        1.1213338737
+  Electronic density on regular grids:         -4.8786840469        1.1213159531
   Core density on regular grids:                6.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):           -5.5250573166       -4.4037234386
-  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000000042
-  Total charge density (r-space):              -0.0000000042
-  Total Rho_soft + Rho0_soft (g-space):        -0.0000000566
+  Hard and soft densities (Lebedev):           -5.5287010637       -4.4073851024
+  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000000083
+  Total charge density (r-space):              -0.0000000083
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000000607
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:                -12.69426562982452
-  Core Hamiltonian energy:                                      0.63215893753259
-  Hartree energy:                                               3.06569400496440
-  Exchange-correlation energy:                                 -1.68651088285692
-  Hartree-Fock Exchange energy:                                -0.81323577408303
+  Core Hamiltonian energy:                                      0.63213796241246
+  Hartree energy:                                               3.06573615561033
+  Exchange-correlation energy:                                 -1.68652824899209
+  Hartree-Fock Exchange energy:                                -0.81332883627413
 
-  GAPW| Exc from hard and soft atomic rho1:                    -1.16773034917209
-  GAPW| local Eh = 1 center integrals:                         -2.26262038248362
+  GAPW| Exc from hard and soft atomic rho1:                    -1.16770763183467
+  GAPW| local Eh = 1 center integrals:                         -2.26264672990784
 
-  Total energy:                                               -14.92651007592319
- RI-RS D_ll'^R cells R:                                                      595
- RI-RS D transpose-unique translations:                                      298
- D storage on rank 0 [MiB], explicit / folded:      10.46 /       5.24
- D_ll'^R Cell-image pairs          528 / 4371  12.1 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4371  47.6 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4371 / 4371 100.0 %      Total time:     0.0 s
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.0 s
- Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.0 s
+  Total energy:                                               -14.92660295881046
+ RI-RS D_ll'^R cells R:                                                      635
+ RI-RS D transpose-unique translations:                                      318
+ D storage on rank 0 [MiB], explicit / folded:      44.65 /      22.36
+ D_ll'^R Cell-image pairs          528 / 4753  11.1 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4753  43.8 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4656 / 4753  98.0 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4753 / 4753 100.0 %      Total time:     0.0 s
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
+ Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
  RI-RS forces: ranks per rank group holding B(q) of all q:                     1
- d_lP derivative B(T) of rank 0 [GB]:                                       0.02
+ d_lP derivative B(T) of rank 0 [GB]:                                       0.03
  d_lP derivative integral buffers of the threads of rank 0 [GB]:            0.00
  d_lP derivative space-group operations:                                       4
- d_lP derivative symmetry-unique blocks of rank 0:                          5106
- d_lP derivative orbits (rank 0)    10 / 5106   0.2 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    18 / 5106   0.4 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)    54 / 5106   1.1 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   155 / 5106   3.0 %      Total time:     0.0 s
- d_lP derivative orbits (rank 0)   512 / 5106  10.0 %      Total time:     0.1 s
- d_lP derivative orbits (rank 0)  1538 / 5106  30.1 %      Total time:     0.2 s
- d_lP derivative orbits (rank 0)  3065 / 5106  60.0 %      Total time:     0.3 s
- d_lP derivative orbits (rank 0)  4598 / 5106  90.1 %      Total time:     0.3 s
- d_lP derivative orbits (rank 0)  5106 / 5106 100.0 %      Total time:     0.3 s
+ d_lP derivative symmetry-unique blocks of rank 0:                          5305
+ d_lP derivative orbits (rank 0)     7 / 5305   0.1 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    17 / 5305   0.3 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)    55 / 5305   1.0 %      Total time:     0.0 s
+ d_lP derivative orbits (rank 0)   163 / 5305   3.1 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)   534 / 5305  10.1 %      Total time:     0.1 s
+ d_lP derivative orbits (rank 0)  1593 / 5305  30.0 %      Total time:     0.3 s
+ d_lP derivative orbits (rank 0)  3185 / 5305  60.0 %      Total time:     0.3 s
+ d_lP derivative orbits (rank 0)  4777 / 5305  90.0 %      Total time:     0.4 s
+ d_lP derivative orbits (rank 0)  5305 / 5305 100.0 %      Total time:     0.4 s
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.926510075924869
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.926602958810671
 
  STRESS| Analytical stress tensor [bar]
  STRESS|                        x                   y                   z
- STRESS|      x       -5.55284024024E+01  -2.54423369622E+02  -1.77930652096E+02
- STRESS|      y       -2.54423369622E+02  -6.93283675707E+01  -7.79059023942E+01
- STRESS|      z       -1.77930652096E+02  -7.79059023942E+01   1.34393681558E+02
- STRESS| 1/3 Trace                                             3.17897052835E+00
- STRESS| Determinant                                          -1.27037438753E+07
+ STRESS|      x        5.92605665259E+00   2.05531607424E+00  -3.93652280405E+00
+ STRESS|      y        2.05531607424E+00   1.22960822265E+01  -9.48902069242E+00
+ STRESS|      z       -3.93652280405E+00  -9.48902069242E+00  -1.52036128850E+01
+ STRESS| 1/3 Trace                                             1.00617533138E+00
+ STRESS| Determinant                                          -1.61420722098E+03
 
  STRESS| Eigenvectors and eigenvalues of the analytical stress tensor [bar]
  STRESS|                        1                   2                   3
- STRESS| Eigenvalues  -3.80928709341E+02   1.26193326512E+02   2.64272294415E+02
- STRESS|      x           0.687175927711      0.331019401415      0.646695755561
- STRESS|      y           0.644775308882     -0.688047595753     -0.332949406120
- STRESS|      z           0.334744746682      0.645768272576     -0.686242881714
+ STRESS| Eigenvalues  -1.85691909803E+01   5.35528726463E+00   1.62324297098E+01
+ STRESS|      x           0.128918510266      0.945700720183      0.298379231107
+ STRESS|      y           0.283554366633     -0.323481896622      0.902749347118
+ STRESS|      z           0.950250987305     -0.031774367081     -0.309860372946
 
  OPT| **************************************************************************
- OPT| Step number                                                              6
+ OPT| Step number                                                              5
  OPT| Optimization method                                                   BFGS
- OPT| Total energy [hartree]                                      -14.9265100759
- OPT| Internal pressure [bar]                                       3.1789705284
- OPT| Effective energy change [hartree]                            -0.0000000039
- OPT| Predicted energy change [hartree]                            -0.0000000015
+ OPT| Total energy [hartree]                                      -14.9266029588
+ OPT| Internal pressure [bar]                                       1.0061753314
+ OPT| Effective energy change [hartree]                            -0.0000000009
+ OPT| Predicted energy change [hartree]                            -0.0000000010
  OPT| Scaling factor                                                1.0000000000
- OPT| Step size                                                     0.0001119840
+ OPT| Step size                                                     0.0001530957
  OPT| Trust radius                                                  0.3779452266
  OPT| Decrease in energy                                                     YES
- OPT| Used time [s]                                                        2.392
+ OPT| Used time [s]                                                        2.400
  OPT|
- OPT| Maximum step size                                             0.0001119840
+ OPT| Maximum step size                                             0.0001530957
  OPT| Convergence limit for maximum step size                       0.0030000000
  OPT| Maximum step size is converged                                         YES
  OPT|
- OPT| RMS step size                                                 0.0000495686
+ OPT| RMS step size                                                 0.0000755152
  OPT| Convergence limit for RMS step size                           0.0015000000
  OPT| RMS step size is converged                                             YES
  OPT|
- OPT| Maximum gradient                                              0.0000326690
+ OPT| Maximum gradient                                              0.0000020820
  OPT| Convergence limit for maximum gradient                        0.0004500000
  OPT| Maximum gradient is converged                                          YES
  OPT|
- OPT| RMS gradient                                                  0.0000132806
+ OPT| RMS gradient                                                  0.0000008485
  OPT| Convergence limit for RMS gradient                            0.0003000000
  OPT| RMS gradient is converged                                              YES
  OPT|
- OPT| Pressure deviation [bar]                                      2.1657205284
+ OPT| Pressure deviation [bar]                                     -0.0070746686
  OPT| Pressure tolerance [bar]                                    100.0000000000
  OPT| Pressure is converged                                                  YES
  OPT| **************************************************************************
- OPT| Estimated peak process memory after this step [MiB]                    505
+ OPT| Estimated peak process memory after this step [MiB]                    583
 
  *******************************************************************************
  ***                    GEOMETRY OPTIMIZATION COMPLETED                      ***
  *******************************************************************************
 
  write_final_structure: Optimization converged, writing XYZ file gladly:
-  Li-gapw-hse-opt-FINAL-1_6.xyz
+  Li-gapw-hse-opt-FINAL-1_5.xyz
 
  write_final_structure: Optimization converged, writing CIF file gladly:
-  Li-gapw-hse-opt-FINAL-1_6.cif
+  Li-gapw-hse-opt-FINAL-1_5.cif
 
  write_final_structure: Done!
 
                     Reevaluating energy at the minimum
 
- CELL| Volume [angstrom^3]:                                            34.404210
- CELL| Vector a [angstrom]:       3.252     0.000     0.000   |a| =     3.252022
- CELL| Vector b [angstrom]:      -0.001     3.252     0.000   |b| =     3.252093
- CELL| Vector c [angstrom]:       0.000     0.000     3.253   |c| =     3.253084
- CELL| Angle (b,c), alpha [degree]:                                    89.998227
- CELL| Angle (a,c), beta  [degree]:                                    89.997007
- CELL| Angle (a,b), gamma [degree]:                                    90.009153
+ CELL| Volume [angstrom^3]:                                            34.400165
+ CELL| Vector a [angstrom]:       3.252     0.000     0.000   |a| =     3.252238
+ CELL| Vector b [angstrom]:      -0.000     3.252     0.000   |b| =     3.252253
+ CELL| Vector c [angstrom]:      -0.000    -0.000     3.252   |c| =     3.252325
+ CELL| Angle (b,c), alpha [degree]:                                    90.000293
+ CELL| Angle (a,c), beta  [degree]:                                    90.000499
+ CELL| Angle (a,b), gamma [degree]:                                    90.000416
  CELL| Numerically orthorhombic:                                              NO
  CELL| Periodicity                                                           XYZ
 
@@ -1610,84 +1427,85 @@
  
  RI-RS grid: grid of the first geometry, fixed relative to the atoms
  RI-RS: Compute Z_lP(k); required: D_ll'^R and d_lP^R
- RI-RS D_ll'^R cells R:                                                      595
- RI-RS D transpose-unique translations:                                      298
- D storage on rank 0 [MiB], explicit / folded:      10.46 /       5.24
- D_ll'^R Cell-image pairs          528 / 4371  12.1 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         2080 / 4371  47.6 %      Total time:     0.0 s
- D_ll'^R Cell-image pairs         4371 / 4371 100.0 %      Total time:     0.0 s
- RI-RS D construction, Exec. time:                                        0.01 s
+ RI-RS D_ll'^R cells R:                                                      635
+ RI-RS D transpose-unique translations:                                      318
+ D storage on rank 0 [MiB], explicit / folded:      44.65 /      22.36
+ D_ll'^R Cell-image pairs          528 / 4753  11.1 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         2080 / 4753  43.8 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4656 / 4753  98.0 %      Total time:     0.0 s
+ D_ll'^R Cell-image pairs         4753 / 4753 100.0 %      Total time:     0.0 s
+ RI-RS D construction, Exec. time:                                        0.02 s
  After distribution of D_ll'^R:
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
+ Available memory per MPI process                                         6.5 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
  Periodic RI-RS automatic R_cut^(lP):                                     15.8 Å
- RI-RS d_lP^R cells R:                                                       787
- RI-RS d_lP translations: 787 folded into 512 mesh blocks. Extra Gamma blocks: 0
- d_lP output storage on rank 0 [MiB], explicit / folded:       6.05 /       3.94
- d_lP memory budget per rank after reserve:                             4.894 GB
- d_lP analytic grid rows times RI functions                              2.4E+09
- d_lP analytic AO products times rows times RI functions                 8.7E+10
- d_lP estimated time of the analytic integrals                             0.2 s
- d_lP estimated analytic peak per rank:                                 0.029 GB
+ RI-RS d_lP^R cells R:                                                       796
+ RI-RS d_lP translations: 796 folded into 512 mesh blocks. Extra Gamma blocks: 0
+ d_lP output storage on rank 0 [MiB], explicit / folded:      12.24 /       7.88
+ d_lP memory budget per rank after reserve:                             5.480 GB
+ d_lP analytic grid rows times RI functions                              5.0E+09
+ d_lP analytic AO products times rows times RI functions                 1.8E+11
+ d_lP estimated time of the analytic integrals                             0.4 s
+ d_lP estimated analytic peak per rank:                                 0.059 GB
  d_lP analytic space-group operations:                                         4
- d_lP analytic pairs (mu0 nuS'):                                             536
+ d_lP analytic pairs (mu0 nuS'):                                             538
  d_lP analytic pair data per rank [GB]:                                     0.00
  d_lP analytic ranks per group holding d_lP:                                   1
- d_lP analytic accumulator of rank 0 [GB]:                                  0.02
+ d_lP analytic accumulator of rank 0 [GB]:                                  0.03
  d_lP analytic integral buffers of the threads per rank [GB]:               0.00
- d_lP analytic symmetry-unique blocks of rank 0:                            3756
+ d_lP analytic symmetry-unique blocks of rank 0:                            3925
  d_lP analytic setup before the first block, time:                         0.3 s
- d_lP unique blocks done (rank 0)    5 / 3756   0.1 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   22 / 3756   0.6 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)   45 / 3756   1.2 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  113 / 3756   3.0 %      Total time:     0.0 s
- d_lP unique blocks done (rank 0)  379 / 3756  10.1 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 1127 / 3756  30.0 %      Total time:     0.1 s
- d_lP unique blocks done (rank 0) 2256 / 3756  60.1 %      Total time:     0.2 s
- d_lP unique blocks done (rank 0) 3389 / 3756  90.2 %      Total time:     0.2 s
- d_lP unique blocks done (rank 0) 3756 / 3756 100.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0)    5 / 3925   0.1 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   12 / 3925   0.3 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)   41 / 3925   1.0 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  122 / 3925   3.1 %      Total time:     0.0 s
+ d_lP unique blocks done (rank 0)  395 / 3925  10.1 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 1181 / 3925  30.1 %      Total time:     0.1 s
+ d_lP unique blocks done (rank 0) 2356 / 3925  60.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 3534 / 3925  90.0 %      Total time:     0.2 s
+ d_lP unique blocks done (rank 0) 3925 / 3925 100.0 %      Total time:     0.2 s
  d_lP analytic unique-block integral evaluations (all ranks):            9.3E+03
  d_lP analytic integral blocks (a b S'|c T'):                            3.7E+04
  d_lP analytic integral blocks contracted:                               1.7E+04
- d_lP completed analytic integration, Exec. time:                          0.5 s
+ d_lP completed analytic integration, Exec. time:                          0.6 s
  RI-RS d_lP computation:                                                ANALYTIC
  After RI-RS d_lP computation
- Available memory per MPI process                                         5.9 GB
- Used memory per MPI process                                              0.5 GB
- Used memory of the node per MPI process                                  2.4 GB
- Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.0 s
- Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.0 s
- Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.0 s
- Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.0 s
+ Available memory per MPI process                                         6.5 GB
+ Used memory per MPI process                                              0.6 GB
+ Used memory of the node per MPI process                                  1.8 GB
+ Z_lP(q) q-point                   6 / 68   8.8 %          Total time:     0.1 s
+ Z_lP(q) q-point                  12 / 68  17.6 %          Total time:     0.1 s
+ Z_lP(q) q-point                  24 / 68  35.3 %          Total time:     0.1 s
+ Z_lP(q) q-point                  42 / 68  61.8 %          Total time:     0.1 s
  Z_lP(q) q-point                  66 / 68  97.1 %          Total time:     0.1 s
  Z_lP(q) q-point                  68 / 68 100.0 %          Total time:     0.1 s
- Completed computing Z_lP(q), Exec. time:                                  0.5 s
-     1 Broy./Diag. 0.40E+00    1.1     0.00000004       -14.9265100759 -1.49E+01
+ Completed computing Z_lP(q), Exec. time:                                  0.7 s
+     1 NoMix/Diag. 0.40E+00    1.1     6.1168E-09       -14.9266029588 -1.49E+01
 
   *** SCF run converged in     1 steps ***
 
 
-  Electronic density on regular grids:         -4.8786660215        1.1213339785
+  Electronic density on regular grids:         -4.8786840427        1.1213159573
   Core density on regular grids:                6.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):           -5.5250573232       -4.4037233405
-  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000000042
-  Total charge density (r-space):              -0.0000000042
-  Total Rho_soft + Rho0_soft (g-space):        -0.0000000566
+  Hard and soft densities (Lebedev):           -5.5287010077       -4.4073850422
+  Total Rho_soft + Rho1_hard - Rho1_soft       -6.0000000083
+  Total charge density (r-space):              -0.0000000083
+  Total Rho_soft + Rho0_soft (g-space):        -0.0000000607
 
   Overlap energy of the core charge distribution:               0.00000000000000
   Self energy of the core charge distribution:                -12.69426562982452
-  Core Hamiltonian energy:                                      0.63215920265795
-  Hartree energy:                                               3.06569368893030
-  Exchange-correlation energy:                                 -1.68651088891191
-  Hartree-Fock Exchange energy:                                -0.81323582553469
+  Core Hamiltonian energy:                                      0.63213796810733
+  Hartree energy:                                               3.06573614795197
+  Exchange-correlation energy:                                 -1.68652824829027
+  Hartree-Fock Exchange energy:                                -0.81332883762004
 
-  GAPW| Exc from hard and soft atomic rho1:                    -1.16773048481053
-  GAPW| local Eh = 1 center integrals:                         -2.26262013843129
+  GAPW| Exc from hard and soft atomic rho1:                    -1.16770763702542
+  GAPW| local Eh = 1 center integrals:                         -2.26264672210954
 
-  Total energy:                                               -14.92651007592468
+  Total energy:                                               -14.92660295881049
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.926510075924677
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]            -14.926602958810488
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -1695,46 +1513,23 @@
  -                                                                             -
  -------------------------------------------------------------------------------
  COUNTER                                    TOTAL       BLAS       SMM       ACC
- flops     6 x     6 x     3                  648       0.0%    100.0%      0.0%     
- flops     6 x     3 x     6                 2592       0.0%    100.0%      0.0%     
  flops inhomo. stacks                           0       0.0%      0.0%      0.0%
- flops total                         3.240000E+03       0.0%    100.0%      0.0%
- flops max/rank                      1.512000E+03       0.0%    100.0%      0.0%
+ flops total                         0.000000E+00       0.0%      0.0%      0.0%
+ flops max/rank                      0.000000E+00       0.0%      0.0%      0.0%
  matmuls inhomo. stacks                         0       0.0%      0.0%      0.0%
- matmuls total                                 15       0.0%    100.0%      0.0%
- number of processed stacks                    15       0.0%    100.0%      0.0%
- average stack size                                     0.0       1.0       0.0
- marketing flops                     3.456000E+03
- -------------------------------------------------------------------------------
- # multiplications                              4
- max memory usage/rank               6.191686E+09
- # max total images/rank                        1
- # max 3D layers                                1
- # MPI messages exchanged                      32
- MPI messages size (bytes):
-  total size                         4.896000E+03
-  min size                           0.000000E+00
-  max size                         288.000000E+00
-  average size                     153.000000E+00
- MPI breakdown and total messages size (bytes):
-             size <=      128                  10                        0
-       128 < size <=     8192                  22                     4896
-      8192 < size <=    32768                   0                        0
-     32768 < size <=   131072                   0                        0
-    131072 < size <=  4194304                   0                        0
-   4194304 < size <= 16777216                   0                        0
-  16777216 < size                               0                        0
+ matmuls total                                  0       0.0%      0.0%      0.0%
+ number of processed stacks                     0       0.0%      0.0%      0.0%
+ average stack size                                     0.0       0.0       0.0
+ marketing flops                     0.000000E+00
  -------------------------------------------------------------------------------
  -                                                                             -
  -                      DBCSR MESSAGE PASSING PERFORMANCE                      -
  -                                                                             -
  -------------------------------------------------------------------------------
  ROUTINE             CALLS      AVE VOLUME [Bytes]
- MP_Bcast                3                     12.
- MP_Allreduce           37                     17.
- MP_Alltoall         31536                   1141.
- MP_ISend               32                     96.
- MP_IRecv               32                     86.
+ MP_Bcast                1                     12.
+ MP_Allreduce           19                     21.
+ MP_Alltoall         27265                   1143.
  -------------------------------------------------------------------------------
 
  -------------------------------------------------------------------------------
@@ -1743,22 +1538,22 @@
  -                                                                             -
  -------------------------------------------------------------------------------
  LP    KERNEL             BACKEND                              COUNT     PERCENT
- 0     collocate general  CPU                                 105828      18.80%
- 1     collocate general  CPU                                  93920      16.68%
- 0     integrate general  CPU                                  85392      15.17%
- 1     integrate general  CPU                                  75648      13.44%
- 2     integrate general  CPU                                  33256       5.91%
- 0     collocate ortho    CPU                                  30528       5.42%
- 1     collocate ortho    CPU                                  28992       5.15%
- 0     integrate ortho    CPU                                  27984       4.97%
- 1     integrate ortho    CPU                                  26576       4.72%
- 2     collocate general  CPU                                  18016       3.20%
- 3     integrate general  CPU                                  16752       2.98%
- 2     integrate ortho    CPU                                   8044       1.43%
- 2     collocate ortho    CPU                                   6000       1.07%
- 4     integrate general  CPU                                   3206       0.57%
- 3     integrate ortho    CPU                                   2416       0.43%
- 4     integrate ortho    CPU                                    500       0.09%
+ 0     collocate general  CPU                                  36528      18.35%
+ 1     collocate general  CPU                                  32624      16.39%
+ 0     integrate general  CPU                                  29160      14.65%
+ 1     integrate general  CPU                                  25928      13.03%
+ 2     integrate general  CPU                                  11812       5.93%
+ 0     collocate ortho    CPU                                  11616       5.84%
+ 1     collocate ortho    CPU                                  10560       5.31%
+ 0     integrate ortho    CPU                                  10560       5.31%
+ 1     integrate ortho    CPU                                   9600       4.82%
+ 2     collocate general  CPU                                   7164       3.60%
+ 3     integrate general  CPU                                   5488       2.76%
+ 2     integrate ortho    CPU                                   3236       1.63%
+ 2     collocate ortho    CPU                                   2398       1.20%
+ 4     integrate general  CPU                                   1198       0.60%
+ 3     integrate ortho    CPU                                    960       0.48%
+ 4     integrate ortho    CPU                                    218       0.11%
  -------------------------------------------------------------------------------
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -1767,70 +1562,70 @@
  -------------------------------------------------------------------------------
  ROUTINE                          CALLS           SELF TIME          TOTAL TIME
                                           AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                           3373     0.000     0.000     0.238     0.246
- 3d_local                           131     0.000     0.000     0.101     0.108
- 2d_local                          1565     0.002     0.002     0.101     0.102
- 3d_l_fw_o_8_8_8                     66     0.054     0.058     0.054     0.058
- 3d_l_bw_o_8_8_8                     65     0.046     0.050     0.046     0.050
- 2d_l_bw_o_45_45_11                 246     0.027     0.037     0.027     0.037
- 1d_local                          1565     0.001     0.001     0.036     0.037
- 2d_l_bw_o_40_40_10                 280     0.031     0.031     0.031     0.031
- 2d_l_fw_o_45_45_11                 231     0.010     0.014     0.010     0.014
- 2d_l_fw_o_40_40_10                 265     0.010     0.010     0.010     0.010
- 1d_l_fw_o_45_507                   231     0.002     0.008     0.002     0.008
- 1d_l_bw_o_45_507                   246     0.002     0.007     0.002     0.007
- 1d_l_fw_o_40_400                   265     0.007     0.007     0.007     0.007
- 1d_l_bw_o_40_400                   280     0.006     0.006     0.006     0.006
- 2d_l_bw_o_24_24_6                   56     0.002     0.002     0.002     0.002
- 2d_l_bw_o_15_15_4                   90     0.001     0.002     0.001     0.002
- 2d_l_bw_o_25_25_6                   34     0.001     0.001     0.001     0.001
- 2d_l_fw_o_15_15_4                   91     0.001     0.001     0.001     0.001
- 1d_l_bw_o_15_57                     90     0.000     0.001     0.000     0.001
- 1d_l_bw_o_25_157                    34     0.000     0.001     0.000     0.001
- 2d_l_fw_o_24_24_6                   57     0.001     0.001     0.001     0.001
- 1d_l_bw_o_24_145                    56     0.000     0.001     0.000     0.001
- 2d_l_fw_o_25_25_6                   34     0.000     0.001     0.000     0.001
- 1d_l_fw_o_15_57                     91     0.000     0.001     0.000     0.001
- 1d_l_fw_o_24_145                    57     0.000     0.001     0.000     0.001
- 2d_l_fw_o_8_8_2                     57     0.000     0.000     0.000     0.000
- 1d_l_bw_o_8_17                      56     0.000     0.000     0.000     0.000
- 2d_l_bw_o_8_8_2                     56     0.000     0.000     0.000     0.000
- 1d_l_fw_o_25_157                    34     0.000     0.000     0.000     0.000
- 1d_l_fw_o_8_17                      57     0.000     0.000     0.000     0.000
- register_2d_local                   56     0.000     0.000     0.000     0.000
- 2d_l_fw_o_9_9_2                     34     0.000     0.000     0.000     0.000
- 2d_l_bw_o_9_9_2                     34     0.000     0.000     0.000     0.000
- 1d_l_bw_o_9_21                      34     0.000     0.000     0.000     0.000
- 1d_l_fw_o_9_21                      34     0.000     0.000     0.000     0.000
- register_1d_local                   56     0.000     0.000     0.000     0.000
+ library                           1966     0.000     0.000     0.458     0.465
+ 3d_local                           366     0.001     0.001     0.382     0.388
+ 3d_l_fw_o_8_8_8                    185     0.197     0.199     0.197     0.199
+ 3d_l_bw_o_8_8_8                    181     0.184     0.188     0.184     0.188
+ 2d_local                           752     0.001     0.001     0.057     0.058
+ 2d_l_bw_o_45_45_11                 162     0.020     0.027     0.020     0.027
+ 1d_local                           752     0.001     0.001     0.019     0.021
+ 2d_l_bw_o_40_40_10                 106     0.012     0.012     0.012     0.012
+ 2d_l_fw_o_45_45_11                 144     0.007     0.010     0.007     0.010
+ 1d_l_bw_o_45_507                   162     0.001     0.005     0.001     0.005
+ 1d_l_fw_o_45_507                   144     0.001     0.005     0.001     0.005
+ 2d_l_fw_o_40_40_10                  97     0.004     0.004     0.004     0.004
+ 1d_l_fw_o_40_400                    97     0.003     0.003     0.003     0.003
+ 1d_l_bw_o_40_400                   106     0.003     0.003     0.003     0.003
+ 2d_l_bw_o_24_24_6                   23     0.001     0.001     0.001     0.001
+ 2d_l_bw_o_25_25_6                   17     0.001     0.001     0.001     0.001
+ 2d_l_bw_o_15_15_4                   40     0.001     0.001     0.001     0.001
+ 2d_l_fw_o_15_15_4                   41     0.000     0.001     0.000     0.001
+ 2d_l_fw_o_25_25_6                   17     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_15_57                     40     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_24_145                    23     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_24_24_6                   24     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_25_157                    17     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_15_57                     41     0.000     0.000     0.000     0.000
+ register_2d_local                   48     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_24_145                    24     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_8_17                      23     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_8_8_2                     24     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_8_8_2                     23     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_8_17                      24     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_25_157                    17     0.000     0.000     0.000     0.000
  register_2d_l_fw_o_45_45_11          3     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_40_40_10          4     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_24_24_6           5     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_45_45_11          3     0.000     0.000     0.000     0.000
+ 2d_l_bw_o_9_9_2                     17     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_9_21                      17     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_9_9_2                     17     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_9_21                      17     0.000     0.000     0.000     0.000
+ register_1d_local                   48     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_40_40_10          3     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_24_24_6           4     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_45_507            3     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_45_45_11          3     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_15_57             6     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_40_400            3     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_24_145            4     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_45_507            3     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_9_9_2             2     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_15_57             7     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_15_57             7     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_9_21              2     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_9_21              2     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_40_400            4     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_25_157            2     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_15_57             6     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_24_24_6           4     0.000     0.000     0.000     0.000
  register_2d_l_fw_o_25_25_6           2     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_25_157            2     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_15_15_4           7     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_9_21              2     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_40_400            3     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_9_21              2     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_15_15_4           6     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_24_145            4     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_9_9_2             2     0.000     0.000     0.000     0.000
+ register_2d_l_fw_o_8_8_2             4     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_15_15_4           6     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_40_40_10          3     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_8_17              4     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_8_17              4     0.000     0.000     0.000     0.000
  register_2d_l_fw_o_9_9_2             2     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_15_15_4           7     0.000     0.000     0.000     0.000
- register_2d_l_fw_o_8_8_2             5     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_24_24_6           5     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_24_145            5     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_25_157            2     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_8_8_2             4     0.000     0.000     0.000     0.000
  register_2d_l_bw_o_25_25_6           2     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_8_8_2             5     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_40_400            4     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_24_145            5     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_40_40_10          4     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_8_17              5     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_8_17              5     0.000     0.000     0.000     0.000
  -------------------------------------------------------------------------------
 
  -------------------------------------------------------------------------------
@@ -1839,10 +1634,10 @@
  -                                                                             -
  -------------------------------------------------------------------------------
  Memory consumption                Number of allocations  Used [MiB]  Size [MiB]
- Host                                                 36           2           2
+ Host                                                 16           2           2
  -------------------------------------------------------------------------------
 
- MEMORY| Estimated peak process memory [MiB]                                 505
+ MEMORY| Estimated peak process memory [MiB]                                 588
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -1851,19 +1646,19 @@
  -------------------------------------------------------------------------------
 
  ROUTINE             CALLS      AVE VOLUME [Bytes]
- MP_Group              123
- MP_Bcast             4409                   9552.
- MP_Allreduce        72875                   4271.
- MP_Gather             482                  81480.
- MP_Sync                28
- MP_Alltoall          4304                 623444.
- MP_SendRecv          1407                  55437.
- MP_ISendRecv         1215                  61662.
- MP_Wait              3429
- MP_comm_split         106
- MP_ISend             4864                   1217.
- MP_IRecv             6016                   1023.
- MP_Recv                12                    384.
+ MP_Group               69
+ MP_Bcast             3545                   6765.
+ MP_Allreduce        57661                   6550.
+ MP_Gather             138                  89355.
+ MP_Sync                24
+ MP_Alltoall          2914                2173060.
+ MP_SendRecv           692                  67467.
+ MP_ISendRecv          600                  75014.
+ MP_Wait              2810
+ MP_comm_split          93
+ MP_ISend             4608                   1156.
+ MP_IRecv             5760                    966.
+ MP_Recv                10                    384.
  -------------------------------------------------------------------------------
 
 
@@ -1937,11 +1732,6 @@
  https://doi.org/10.1088/0953-8984/26/21/213201
 
  M. Guidon, J. Hutter, J. VandeVondele.
- J. Chem. Theory Comput. 6, 2348-2364 (2010).
- Auxiliary Density Matrix Methods for Hartree-Fock Exchange Calculations.
- https://doi.org/10.1021/ct1002225
-
- M. Guidon, J. Hutter, J. VandeVondele.
  J. Chem. Theory Comput. 5, 3010-3021 (2009).
  Robust Periodic Hartree-Fock Exchange for Large-Scale Simulations Using 
  Gaussian Basis Sets.
@@ -1951,11 +1741,6 @@
  J. Chem. Phys. 128, 214104 (2008).
  Ab initio molecular dynamics using hybrid density functionals.
  https://doi.org/10.1063/1.2931945
-
- J. Heyd, G. E. Scuseria.
- J. Chem. Phys. 120, 7274-7280 (2004).
- Assessment and validation of a screened Coulomb hybrid density functional.
- https://doi.org/10.1063/1.1668634
 
  M. Krack, M. Parrinello.
  Phys. Chem. Chem. Phys. 2, 2105-2112 (2000).
@@ -1997,74 +1782,64 @@
  -------------------------------------------------------------------------------
  SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
                                 MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.015    0.016   22.768   22.768
- cp_cell_opt                          1  2.0    0.000    0.000   22.694   22.694
- geoopt_bfgs                          1  3.0    0.000    0.001   22.694   22.694
- cp_eval_at                           8  4.0    0.001    0.001   22.687   22.688
- qs_forces                            7  5.0    0.003    0.004   21.494   21.497
- rebuild_ks_matrix                   45  9.5    0.000    0.000   19.579   19.585
- qs_ks_build_kohn_sham_matrix        45 10.5    0.024    0.025   19.578   19.585
- qs_energies                          8  5.9    0.013    0.014   15.544   15.546
- scf_env_do_scf                       8  6.9    0.000    0.000   14.784   14.784
- scf_env_do_scf_inner_loop           38  8.0    0.017    0.018   14.784   14.784
- qs_ks_update_qs_env                 38  9.0    0.000    0.000   13.271   13.274
- hfx_ks_matrix_kp                    45 11.5    0.070    0.073   13.000   13.122
- qs_ks_update_qs_env_forces           7  6.0    0.000    0.000    6.853    6.860
- hfx_ri_rs_kp_update_ks              45 12.5    0.046    0.048    6.143    6.183
- setup_hfx_ri_rs_kp                   8 13.9    0.018    0.021    5.342    5.345
- hfx_ri_rs_kp_forces_stress           7 10.0    0.078    0.082    4.715    4.718
- dbcsr_add_d                     457974 12.7    0.171    0.173    4.361    4.553
- dbcsr_scale_anytype             482041 14.5    1.000    1.025    4.404    4.515
- dbcsr_add_anytype               457974 13.7    0.378    0.451    4.190    4.382
- ri_rs_kp_create                      8 14.9    0.003    0.003    3.883    3.883
- forces_stress_from_fit_coeffic       7 11.0    0.020    0.023    3.785    3.785
- compute_Z_lP_q                       8 15.9    0.014    0.015    3.492    3.492
- compute_d_lP_R_analytic              8 16.9    2.253    2.495    3.006    3.006
- forces_stress_from_d_lP_analyt       7 12.0    2.511    2.614    2.889    2.996
- dbcsr_iterator_start            459127 13.4    2.362    2.431    2.435    2.507
- admm_update_ks_atom                 45 11.5    0.044    0.045    2.251    2.341
- dbcsr_iterator_stop             459127 13.4    1.277    1.292    1.316    1.331
- sum_up_and_integrate                45 11.5    0.038    0.042    1.027    1.218
- integrate_v_rspace                  90 12.5    0.001    0.001    0.788    1.030
- ri_2c_integrals_of_all_cells         8 14.9    0.006    0.007    1.000    1.000
- fft_wrap_pw1pw2                   1565 14.0    0.005    0.005    0.739    0.971
- copy_dbcsr_to_fm                  4499 15.9    0.011    0.012    0.920    0.924
- fft3d_ps                          1565 16.0    0.182    0.183    0.668    0.901
- fft_wrap_pw1pw2_200               1022 15.0    0.010    0.011    0.667    0.899
- calc_admm_ovlp_forces_kp             7  9.0    0.082    0.086    0.875    0.883
- self_consistency_check              38  9.0    0.030    0.032    0.873    0.875
- admm_mo_merge_ks_matrix             45 11.5    0.000    0.000    0.698    0.837
- merge_ks_matrix_none_kp             45 12.5    0.000    0.000    0.697    0.837
- admm_orbital_ks_images_kp           45 13.5    0.027    0.027    0.697    0.837
- cp_sm_mix                        64296 10.0    0.439    0.456    0.813    0.815
- dbcsr_complete_redistribute       4504 16.9    0.109    0.110    0.807    0.810
- mp_alltoall_z22v                  3145 17.4    0.555    0.784    0.555    0.784
- kpoint_operator_prepare            105 12.7    0.183    0.185    0.606    0.758
- potential_pw2rs                     90 13.5    0.002    0.002    0.428    0.659
- yz_to_x                            769 17.0    0.024    0.024    0.403    0.637
- solve_for_Z_lP_q                    23 15.7    0.128    0.143    0.609    0.609
- dbcsr_scale_d                    24067 10.0    0.010    0.010    0.602    0.607
- cp_dbcsr_alloc_block_from_nbl   336068 11.8    0.258    0.265    0.522    0.574
- kpoint_density_transform           156 12.3    0.016    0.020    0.549    0.564
- kpoint_density_transform_batch     156 13.3    0.033    0.034    0.525    0.557
- dbcsr_dot_batch                     91 11.5    0.149    0.152    0.545    0.547
- evaluate_core_matrix_traces         45  9.5    0.000    0.000    0.546    0.546
- calculate_ptrace_kp                 90 10.5    0.001    0.001    0.545    0.546
- hfx_admm_init                       45 11.5    0.064    0.067    0.542    0.545
- calculate_rho_elec                  91 11.5    0.004    0.005    0.530    0.536
- cell_to_k_transform                 83 15.9    0.508    0.528    0.508    0.528
- admm_mo_calc_rho_aux_kp             45 11.5    0.004    0.005    0.507    0.510
- dbcsr_create_new                522218 11.9    0.349    0.357    0.469    0.476
- mp_min_i                           387 14.2    0.309    0.461    0.309    0.461
- dbcsr_finalize                  760898 12.7    0.208    0.210    0.453    0.457
+ CP2K                                 1  1.0    0.013    0.014   17.143   17.143
+ cp_cell_opt                          1  2.0    0.000    0.000   17.087   17.087
+ geoopt_bfgs                          1  3.0    0.000    0.001   17.087   17.087
+ cp_eval_at                           7  4.0    0.001    0.001   17.083   17.083
+ qs_forces                            6  5.0    0.003    0.003   15.884   15.884
+ rebuild_ks_matrix                   40  9.5    0.000    0.000   14.198   14.199
+ qs_ks_build_kohn_sham_matrix        40 10.5    0.020    0.020   14.198   14.199
+ hfx_ks_matrix_kp                    40 11.5    0.027    0.029   13.618   13.669
+ qs_energies                          7  5.9    0.012    0.013   10.653   10.653
+ scf_env_do_scf                       7  6.9    0.000    0.000   10.009   10.009
+ scf_env_do_scf_inner_loop           34  8.0    0.016    0.018   10.009   10.009
+ qs_ks_update_qs_env                 34  9.0    0.000    0.000    8.464    8.465
+ hfx_ri_rs_kp_update_ks              40 12.5    0.041    0.045    7.472    7.511
+ qs_ks_update_qs_env_forces           6  6.0    0.000    0.000    6.209    6.209
+ hfx_ri_rs_kp_forces_stress           6 10.0    0.066    0.070    6.034    6.035
+ setup_hfx_ri_rs_kp                   7 13.9    0.014    0.017    5.860    5.864
+ forces_stress_from_fit_coeffic       6 11.0    0.034    0.038    4.814    4.814
+ ri_rs_kp_create                      7 14.9    0.003    0.003    4.338    4.338
+ compute_Z_lP_q                       7 15.9    0.029    0.032    4.171    4.171
+ compute_d_lP_R_analytic              7 16.9    2.336    2.389    3.168    3.168
+ forces_stress_from_d_lP_analyt       6 12.0    2.430    2.461    3.046    3.088
+ solve_for_Z_lP_q                    20 15.7    0.328    0.344    1.379    1.384
+ hfx_matrix_at_k_points              34 14.0    0.025    0.026    1.133    1.135
+ cell_to_k_transform                 72 15.9    0.969    1.005    0.969    1.005
+ ri_2c_integrals_of_all_cells         7 14.9    0.006    0.006    0.944    0.944
+ copy_dbcsr_to_fm                  3895 15.8    0.011    0.011    0.870    0.871
+ self_consistency_check              34  9.0    0.026    0.027    0.777    0.778
+ dbcsr_complete_redistribute       3895 16.8    0.102    0.106    0.761    0.763
+ cp_sm_mix                        52163 10.0    0.396    0.402    0.723    0.723
+ ri_rs_D_R_to_q                      20 16.7    0.000    0.000    0.652    0.688
+ forces_stress_from_D_llp             6 12.0    0.512    0.522    0.674    0.686
+ solve_adjoint_Z_lP_q                 6 12.0    0.004    0.004    0.631    0.636
+ mp_alltoall_z11v                   114 15.4    0.582    0.599    0.582    0.599
+ mp_alltoall_z22v                  2126 17.0    0.386    0.540    0.386    0.540
+ hfx_energy_derivatives_on_grid       6 11.0    0.067    0.070    0.522    0.529
+ compute_G_ll_k_from_MOs             40 14.5    0.228    0.232    0.489    0.516
+ X_ll_fft_execute                    46 14.2    0.497    0.504    0.497    0.504
+ dbcsr_dot_batch                     81 11.5    0.127    0.129    0.474    0.476
+ evaluate_core_matrix_traces         40  9.5    0.000    0.000    0.475    0.475
+ calculate_ptrace_kp                 80 10.5    0.001    0.001    0.474    0.474
+ fft_wrap_pw1pw2                    752 13.6    0.003    0.003    0.328    0.466
+ B_lattice_of_own_ri_columns          6 13.0    0.408    0.410    0.459    0.463
+ add_ll_matrices_times_vectors       46 14.2    0.151    0.152    0.430    0.442
+ fft_wrap_pw1pw2_200                509 14.6    0.006    0.006    0.291    0.428
+ fft3d_ps                           752 15.6    0.101    0.104    0.288    0.424
+ sum_accumulator_over_rank_grou       7 17.9    0.068    0.072    0.353    0.421
+ sum_up_and_integrate                40 11.5    0.000    0.000    0.292    0.416
+ integrate_v_rspace                  40 12.5    0.001    0.001    0.285    0.409
+ dbcsr_finalize                  303424 10.2    0.168    0.168    0.397    0.400
+ forces_stress_from_metric_and_       6 11.0    0.017    0.017    0.381    0.381
  -------------------------------------------------------------------------------
 
- The number of warnings for this run is : 0
+ The number of warnings for this run is : 3
  
  -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-24 04:21:39.288
+  **** **** ******  **  PROGRAM ENDED AT                 2027-01-02 02:22:35.695
  ***** ** ***  *** **   PROGRAM RAN ON                                     linux
  **    ****   ******    PROGRAM RAN BY                                      root
- ***** **    ** ** **   PROGRAM PROCESS ID                                834398
+ ***** **    ** ** **   PROGRAM PROCESS ID                               1255340
   **** **  *******  **  PROGRAM STOPPED IN /root/CP2K/exp7/test-hfx-kp-rirs/Li-g
                                            apw/cell_opt

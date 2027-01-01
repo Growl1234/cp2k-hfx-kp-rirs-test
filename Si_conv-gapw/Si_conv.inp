@@ -26,8 +26,7 @@
     &END COORD
     &KIND Si
       ELEMENT Si
-      BASIS_SET pob-DZVP-rev2
-      BASIS_SET AUX_FIT pob-DZVP-rev2
+      BASIS_SET pob-TZVP-rev2
       POTENTIAL ALL
     &END KIND
   &END SUBSYS
@@ -42,17 +41,13 @@
       SCHEME MONKHORST-PACK  4  4  4
     &END KPOINTS
     &QS
-      EPS_DEFAULT 1.0E-11 #Set all EPS_xxx to values such that the energy will be correct up to this value
+      EPS_DEFAULT 1.0E-12 #Set all EPS_xxx to values such that the energy will be correct up to this value
       METHOD GAPW
     &END QS
     &POISSON
       PERIODIC XYZ #Direction(s) of PBC for calculating electrostatics
       PSOLVER PERIODIC #The way to solve Poisson equation
     &END POISSON
-    &AUXILIARY_DENSITY_MATRIX_METHOD
-      METHOD BASIS_PROJECTION #Method used for wavefunction fitting
-      ADMM_PURIFICATION_METHOD NONE
-    &END AUXILIARY_DENSITY_MATRIX_METHOD
     &XC
       &XC_FUNCTIONAL
         &PBE
@@ -68,12 +63,9 @@
           POTENTIAL_TYPE COULOMB
         &END INTERACTION_POTENTIAL
         &RI_RS
-          EPS_FILTER 1.0E-8
           &AUTO_RI
-            RI_AO_RATIO 3
           &END AUTO_RI
           &GRID_OPTIMIZATION
-            RS_AO_RATIO 8
           &END GRID_OPTIMIZATION
         &END RI_RS
       &END HF
@@ -84,7 +76,7 @@
     &END MGRID
     &SCF
       MAX_SCF 128
-      EPS_SCF 5.0E-06 #Convergence threshold of density matrix of inner SCF
+      EPS_SCF 1.0E-06 #Convergence threshold of density matrix of inner SCF
       SCF_GUESS RESTART #Use wavefunction from WFN_RESTART_FILE_NAME file as initial guess
 #     IGNORE_CONVERGENCE_FAILURE #Continue calculation even if SCF not converged
       &DIAGONALIZATION
